@@ -1,0 +1,5426 @@
+{
+  "version": "1.0.0",
+  "needs": {
+    "N01": "Mental clutter",
+    "N02": "Repetitive thinking",
+    "N03": "Everyday stress",
+    "N04": "Emotional exhaustion",
+    "N05": "Difficulty identifying emotions",
+    "N06": "Self-criticism",
+    "N07": "Difficulty relaxing",
+    "N08": "Lack of personal direction",
+    "N09": "Poor daily routines",
+    "N10": "Difficulty maintaining habits",
+    "N11": "Need for self-expression",
+    "N12": "Desire for personal growth",
+    "N13": "Need for intentional rest",
+    "N14": "Difficulty balancing responsibilities and personal time"
+  },
+  "profiles": {
+    "P1": "The Overthinker",
+    "P2": "The Emotionally Exhausted",
+    "P3": "The Busy Achiever",
+    "P4": "The Rest Seeker",
+    "P5": "The Creative Explorer",
+    "P6": "The Self-Discovery Seeker",
+    "P7": "The Routine Builder"
+  },
+  "need_profile": {
+    "N01": {
+      "P1": 1.0,
+      "P3": 0.4
+    },
+    "N02": {
+      "P1": 1.0,
+      "P4": 0.2
+    },
+    "N03": {
+      "P3": 0.8,
+      "P4": 0.3,
+      "P2": 0.3
+    },
+    "N04": {
+      "P2": 1.0
+    },
+    "N05": {
+      "P6": 0.7,
+      "P2": 0.3,
+      "P5": 0.2
+    },
+    "N06": {
+      "P2": 0.4,
+      "P3": 0.3,
+      "P6": 0.3
+    },
+    "N07": {
+      "P4": 1.0,
+      "P1": 0.3
+    },
+    "N08": {
+      "P6": 0.8,
+      "P7": 0.2
+    },
+    "N09": {
+      "P7": 1.0
+    },
+    "N10": {
+      "P7": 1.0
+    },
+    "N11": {
+      "P5": 1.0
+    },
+    "N12": {
+      "P6": 0.8,
+      "P5": 0.4
+    },
+    "N13": {
+      "P4": 1.0,
+      "P2": 0.5,
+      "P1": 0.3,
+      "P3": 0.3
+    },
+    "N14": {
+      "P3": 1.0,
+      "P2": 0.3
+    }
+  },
+  "weights": {
+    "need": 0.45,
+    "format": 0.2,
+    "time": 0.15,
+    "profile": 0.1,
+    "constraint": 0.1
+  },
+  "thresholds": {
+    "profile_show_min": 0.35,
+    "profile_show_gap": 0.5,
+    "max_profiles": 3,
+    "max_products": 3,
+    "max_per_collection": 2,
+    "need_gate": 0.1,
+    "need_floor": 3.0,
+    "min_product_score": 0.25
+  },
+  "gentle_products": [
+    "PRD-EA-01",
+    "PRD-EA-05",
+    "PRD-MC-05",
+    "PRD-RS-01",
+    "PRD-SC-04",
+    "PRD-SR-03",
+    "PRD-SR-05"
+  ],
+  "questions": [
+    {
+      "id": "Q-A01",
+      "category": "A",
+      "domain": "D17",
+      "text": "Which best describes your days at the moment?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Fairly predictable",
+          "tags": []
+        },
+        {
+          "label": "Busy but structured",
+          "tags": [
+            "N14:1",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Unpredictable or always changing",
+          "tags": [
+            "N09:1",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "Quiet with lots of unstructured time",
+          "tags": [
+            "N09:1",
+            "N08:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-A02",
+      "category": "A",
+      "domain": "D14",
+      "text": "Roughly how much time could you realistically give to yourself on a typical day?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Under 5 minutes",
+          "tags": [
+            "T:2",
+            "X:low_time"
+          ]
+        },
+        {
+          "label": "5–10 minutes",
+          "tags": [
+            "T:5"
+          ]
+        },
+        {
+          "label": "10–20 minutes",
+          "tags": [
+            "T:10"
+          ]
+        },
+        {
+          "label": "More than 20 minutes",
+          "tags": [
+            "T:20"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-A03",
+      "category": "A",
+      "domain": "D17",
+      "text": "When are you most likely to have a moment for yourself?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Early morning",
+          "tags": []
+        },
+        {
+          "label": "During the day, in short gaps",
+          "tags": [
+            "T:2"
+          ]
+        },
+        {
+          "label": "Evening",
+          "tags": [
+            "X:evenings_only"
+          ]
+        },
+        {
+          "label": "Just before sleep",
+          "tags": [
+            "N13:1",
+            "F:bedtime"
+          ]
+        },
+        {
+          "label": "It varies a lot",
+          "tags": [
+            "N09:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-A04",
+      "category": "A",
+      "domain": "D16",
+      "text": "Which of these take up a lot of your energy right now? (Choose any)",
+      "format": "multi",
+      "options": [
+        {
+          "label": "Work or study",
+          "tags": [
+            "N03:1",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Caring for others",
+          "tags": [
+            "N14:2",
+            "N04:1"
+          ]
+        },
+        {
+          "label": "Running a home",
+          "tags": [
+            "N14:1"
+          ]
+        },
+        {
+          "label": "Health or a long-term condition",
+          "tags": [
+            "N04:1",
+            "S:soft"
+          ]
+        },
+        {
+          "label": "Money matters",
+          "tags": [
+            "N03:1"
+          ]
+        },
+        {
+          "label": "Relationships",
+          "tags": [
+            "N03:1"
+          ]
+        },
+        {
+          "label": "None of these especially",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Does not imply a problem with any area."
+    },
+    {
+      "id": "Q-A05",
+      "category": "A",
+      "domain": "D17",
+      "text": "Where would you usually use a printable or journal?",
+      "format": "single",
+      "options": [
+        {
+          "label": "At home, somewhere quiet",
+          "tags": []
+        },
+        {
+          "label": "At home, but I share the space",
+          "tags": [
+            "X:shared_space",
+            "F:cards"
+          ]
+        },
+        {
+          "label": "On the go (commute, breaks)",
+          "tags": [
+            "F:cards",
+            "T:2"
+          ]
+        },
+        {
+          "label": "At work or study",
+          "tags": [
+            "F:short_sheet"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-A06",
+      "category": "A",
+      "domain": "D17",
+      "text": "How do you feel about printing pages at home?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Easy, I print often",
+          "tags": []
+        },
+        {
+          "label": "I can print a few pages",
+          "tags": [
+            "X:print_limited"
+          ]
+        },
+        {
+          "label": "I'd rather use them on a tablet",
+          "tags": [
+            "F:digital_fill"
+          ]
+        },
+        {
+          "label": "I'd prefer a pre-printed version",
+          "tags": [
+            "F:printed"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-A07",
+      "category": "A",
+      "domain": "D18",
+      "text": "Have you used journals, workbooks or wellbeing apps before?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Never",
+          "tags": [
+            "X:beginner"
+          ]
+        },
+        {
+          "label": "Tried a few times",
+          "tags": [
+            "X:beginner"
+          ]
+        },
+        {
+          "label": "Yes, now and then",
+          "tags": []
+        },
+        {
+          "label": "Yes, regularly",
+          "tags": [
+            "X:experienced"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-A08",
+      "category": "A",
+      "domain": "D17",
+      "text": "What usually gets in the way when you try something new for yourself? (Choose up to 2)",
+      "format": "multi2",
+      "options": [
+        {
+          "label": "Time",
+          "tags": [
+            "T:2",
+            "N14:1"
+          ]
+        },
+        {
+          "label": "Remembering",
+          "tags": [
+            "N10:2",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "Motivation",
+          "tags": [
+            "N10:1",
+            "N08:1"
+          ]
+        },
+        {
+          "label": "Feeling too tired",
+          "tags": [
+            "N04:1",
+            "X:low_energy"
+          ]
+        },
+        {
+          "label": "Losing interest",
+          "tags": [
+            "P5:1",
+            "N10:1"
+          ]
+        },
+        {
+          "label": "Not sure where to start",
+          "tags": [
+            "N08:1",
+            "X:beginner"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-A09",
+      "category": "A",
+      "domain": "D13",
+      "text": "How would you describe your evenings lately?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Calm and unhurried",
+          "tags": []
+        },
+        {
+          "label": "Busy until bedtime",
+          "tags": [
+            "N14:1",
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Spent mostly on screens",
+          "tags": [
+            "N13:1",
+            "X:screen_heavy"
+          ]
+        },
+        {
+          "label": "I find it hard to switch off",
+          "tags": [
+            "N07:2",
+            "P4:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-A10",
+      "category": "A",
+      "domain": "D16",
+      "text": "Who, if anyone, would you like to involve in your wellbeing activities?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Just me",
+          "tags": []
+        },
+        {
+          "label": "A friend or partner sometimes",
+          "tags": [
+            "F:shared"
+          ]
+        },
+        {
+          "label": "A group or community",
+          "tags": [
+            "F:group"
+          ]
+        },
+        {
+          "label": "Not sure",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-B01",
+      "category": "B",
+      "domain": "D01",
+      "text": "Over the past couple of weeks, which words come closest to how you've been feeling? (Choose up to 3)",
+      "format": "multi3",
+      "options": [
+        {
+          "label": "Calm",
+          "tags": []
+        },
+        {
+          "label": "Content",
+          "tags": []
+        },
+        {
+          "label": "Restless",
+          "tags": [
+            "N07:1"
+          ]
+        },
+        {
+          "label": "Stretched thin",
+          "tags": [
+            "N03:1",
+            "N14:1"
+          ]
+        },
+        {
+          "label": "Worn out",
+          "tags": [
+            "N04:2",
+            "P2:1"
+          ]
+        },
+        {
+          "label": "On edge",
+          "tags": [
+            "N02:1",
+            "N03:1"
+          ]
+        },
+        {
+          "label": "Flat",
+          "tags": [
+            "N04:1",
+            "S:soft"
+          ]
+        },
+        {
+          "label": "Hopeful",
+          "tags": [
+            "N12:1"
+          ]
+        },
+        {
+          "label": "Unsure",
+          "tags": [
+            "N05:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Words do not indicate any condition."
+    },
+    {
+      "id": "Q-B02",
+      "category": "B",
+      "domain": "D01",
+      "text": "How easy is it for you to put your feelings into words?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Easy",
+          "tags": []
+        },
+        {
+          "label": "Usually okay",
+          "tags": []
+        },
+        {
+          "label": "Often tricky",
+          "tags": [
+            "N05:2",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "I rarely know what I'm feeling",
+          "tags": [
+            "N05:3",
+            "P6:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-B03",
+      "category": "B",
+      "domain": "D01",
+      "text": "When a strong feeling shows up, what do you tend to notice first?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Something in my body",
+          "tags": [
+            "F:visual"
+          ]
+        },
+        {
+          "label": "Thoughts racing",
+          "tags": [
+            "N02:1"
+          ]
+        },
+        {
+          "label": "An urge to do something",
+          "tags": []
+        },
+        {
+          "label": "Other people's reactions",
+          "tags": []
+        },
+        {
+          "label": "I'm not sure",
+          "tags": [
+            "N05:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-B04",
+      "category": "B",
+      "domain": "D02",
+      "text": "How would you like to feel more often?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Calmer",
+          "tags": [
+            "N07:1",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "More energised",
+          "tags": [
+            "N04:1",
+            "N10:1"
+          ]
+        },
+        {
+          "label": "Clearer-headed",
+          "tags": [
+            "N01:2",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "More in tune with myself",
+          "tags": [
+            "N05:1",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "More confident",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "More joyful or playful",
+          "tags": [
+            "N11:1",
+            "P5:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-B05",
+      "category": "B",
+      "domain": "D04",
+      "text": "How often do you feel mentally 'full' or cluttered?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N01:1"
+          ]
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N01:2",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "Most days",
+          "tags": [
+            "N01:3",
+            "P1:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-B06",
+      "category": "B",
+      "domain": "D02",
+      "text": "When you feel low or tense, what do you usually do? (Choose any)",
+      "format": "multi",
+      "options": [
+        {
+          "label": "Talk to someone",
+          "tags": []
+        },
+        {
+          "label": "Keep busy",
+          "tags": [
+            "N14:1"
+          ]
+        },
+        {
+          "label": "Scroll or watch something",
+          "tags": [
+            "X:screen_heavy"
+          ]
+        },
+        {
+          "label": "Go quiet or withdraw",
+          "tags": [
+            "N04:1"
+          ]
+        },
+        {
+          "label": "Move or exercise",
+          "tags": []
+        },
+        {
+          "label": "Write or create",
+          "tags": [
+            "N11:1",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "I'm not sure",
+          "tags": [
+            "N05:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Not an assessment of coping quality."
+    },
+    {
+      "id": "Q-B07",
+      "category": "B",
+      "domain": "D02",
+      "text": "How quickly do you usually feel settled again after something upsetting?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Fairly quickly",
+          "tags": []
+        },
+        {
+          "label": "It takes a while",
+          "tags": [
+            "N07:1"
+          ]
+        },
+        {
+          "label": "It often stays with me for a long time",
+          "tags": [
+            "N02:2",
+            "N07:1"
+          ]
+        },
+        {
+          "label": "Depends on the situation",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-B08",
+      "category": "B",
+      "domain": "D02",
+      "text": "How much energy do you have for yourself at the end of a typical day?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Plenty",
+          "tags": []
+        },
+        {
+          "label": "Some",
+          "tags": []
+        },
+        {
+          "label": "Very little",
+          "tags": [
+            "N04:2",
+            "X:low_energy",
+            "P2:1"
+          ]
+        },
+        {
+          "label": "Almost none",
+          "tags": [
+            "N04:3",
+            "X:low_energy",
+            "P2:2"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Ongoing exhaustion can have medical causes; a GP check may help."
+    },
+    {
+      "id": "Q-B09",
+      "category": "B",
+      "domain": "D01",
+      "text": "Do you ever notice feelings in your body (such as tension, butterflies or heaviness) before you notice them in your mind?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Often",
+          "tags": [
+            "F:visual"
+          ]
+        },
+        {
+          "label": "Sometimes",
+          "tags": []
+        },
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "I haven't really paid attention",
+          "tags": [
+            "N05:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-B10",
+      "category": "B",
+      "domain": "D16",
+      "text": "How connected to other people have you felt lately?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Very connected",
+          "tags": []
+        },
+        {
+          "label": "Somewhat",
+          "tags": []
+        },
+        {
+          "label": "A bit disconnected",
+          "tags": [
+            "N04:1"
+          ]
+        },
+        {
+          "label": "Quite alone",
+          "tags": [
+            "N04:1",
+            "S:soft"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-B11",
+      "category": "B",
+      "domain": "D01",
+      "text": "What would help you most with your feelings right now?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Understanding them better",
+          "tags": [
+            "N05:2",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "Calming them down",
+          "tags": [
+            "N07:2",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "Having space to express them",
+          "tags": [
+            "N11:2",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Being kinder to myself about them",
+          "tags": [
+            "N06:2"
+          ]
+        },
+        {
+          "label": "Making sense of what I need",
+          "tags": [
+            "N05:1",
+            "N12:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-B12",
+      "category": "B",
+      "domain": "D02",
+      "text": "Sometimes life feels like more than everyday stress. Which is closest for you right now?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Mostly everyday ups and downs",
+          "tags": []
+        },
+        {
+          "label": "Things have felt heavy for a few weeks",
+          "tags": [
+            "S:soft"
+          ]
+        },
+        {
+          "label": "I'm finding it hard to cope day to day",
+          "tags": [
+            "S:strong"
+          ]
+        },
+        {
+          "label": "I'd rather not say",
+          "tags": [
+            "S:soft"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Not a screening tool and not a risk assessment. Any answer may hide serious distress, so support details are always visible. Clinical review of the wording is required before launch."
+    },
+    {
+      "id": "Q-C01",
+      "category": "C",
+      "domain": "D03",
+      "text": "How often do you feel there's more on your plate than you can handle?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N03:1"
+          ]
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N03:2",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Most days",
+          "tags": [
+            "N03:3",
+            "P3:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C02",
+      "category": "C",
+      "domain": "D03",
+      "text": "Where does most of your everyday stress come from? (Choose up to 2)",
+      "format": "multi2",
+      "options": [
+        {
+          "label": "Too many tasks",
+          "tags": [
+            "N14:1",
+            "N01:1",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Other people's needs",
+          "tags": [
+            "N14:1",
+            "N06:1"
+          ]
+        },
+        {
+          "label": "Uncertainty about the future",
+          "tags": [
+            "N02:1",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "Pressure I put on myself",
+          "tags": [
+            "N06:2",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Not enough rest",
+          "tags": [
+            "N13:2",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "Lack of routine",
+          "tags": [
+            "N09:2",
+            "P7:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C03",
+      "category": "C",
+      "domain": "D03",
+      "text": "When you feel stressed, how do you usually notice it first?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Tension or aches",
+          "tags": [
+            "N07:1"
+          ]
+        },
+        {
+          "label": "Trouble sleeping",
+          "tags": [
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Snapping or irritability",
+          "tags": [
+            "N03:1"
+          ]
+        },
+        {
+          "label": "Racing thoughts",
+          "tags": [
+            "N02:1",
+            "N01:1"
+          ]
+        },
+        {
+          "label": "Withdrawing",
+          "tags": [
+            "N04:1"
+          ]
+        },
+        {
+          "label": "I often don't notice until later",
+          "tags": [
+            "N05:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C04",
+      "category": "C",
+      "domain": "D14",
+      "text": "How easy is it to balance your responsibilities with time for yourself?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Easy",
+          "tags": []
+        },
+        {
+          "label": "Manageable",
+          "tags": []
+        },
+        {
+          "label": "Hard",
+          "tags": [
+            "N14:2",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Very hard",
+          "tags": [
+            "N14:3",
+            "P3:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C05",
+      "category": "C",
+      "domain": "D03",
+      "text": "When a problem comes up, what's your usual first move?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Make a plan",
+          "tags": []
+        },
+        {
+          "label": "Talk it through",
+          "tags": []
+        },
+        {
+          "label": "Think about it a lot before acting",
+          "tags": [
+            "N02:1",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "Put it off",
+          "tags": [
+            "N10:1"
+          ]
+        },
+        {
+          "label": "It depends",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C06",
+      "category": "C",
+      "domain": "D03",
+      "text": "How often do you feel you're rushing from one thing to the next?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N14:1"
+          ]
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N14:2",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Most days",
+          "tags": [
+            "N14:3",
+            "P3:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C07",
+      "category": "C",
+      "domain": "D03",
+      "text": "Which of these would make the biggest difference to your week?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Clearer priorities",
+          "tags": [
+            "N01:1",
+            "N14:1"
+          ]
+        },
+        {
+          "label": "More breaks",
+          "tags": [
+            "N13:2"
+          ]
+        },
+        {
+          "label": "Better boundaries",
+          "tags": [
+            "N06:1",
+            "N14:1"
+          ]
+        },
+        {
+          "label": "A calmer mind",
+          "tags": [
+            "N02:1",
+            "N07:1"
+          ]
+        },
+        {
+          "label": "A steadier routine",
+          "tags": [
+            "N09:2"
+          ]
+        },
+        {
+          "label": "Something just for fun",
+          "tags": [
+            "N11:1",
+            "P5:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-C08",
+      "category": "C",
+      "domain": "D03",
+      "text": "How often do small things feel bigger than they should?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N03:1"
+          ]
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N03:2"
+          ]
+        },
+        {
+          "label": "Most days",
+          "tags": [
+            "N03:3"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C09",
+      "category": "C",
+      "domain": "D15",
+      "text": "What helps you most when stress builds up? (Choose any)",
+      "format": "multi",
+      "options": [
+        {
+          "label": "Getting outside",
+          "tags": []
+        },
+        {
+          "label": "Music",
+          "tags": [
+            "M:any"
+          ]
+        },
+        {
+          "label": "Talking to someone",
+          "tags": []
+        },
+        {
+          "label": "Writing things down",
+          "tags": [
+            "F:journal"
+          ]
+        },
+        {
+          "label": "Exercise",
+          "tags": []
+        },
+        {
+          "label": "Quiet time alone",
+          "tags": [
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Creative activities",
+          "tags": [
+            "P5:1",
+            "N11:1"
+          ]
+        },
+        {
+          "label": "I'm still figuring it out",
+          "tags": [
+            "N08:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-C10",
+      "category": "C",
+      "domain": "D03",
+      "text": "Are there demands in your life you can't change at the moment?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Not really",
+          "tags": []
+        },
+        {
+          "label": "A few",
+          "tags": []
+        },
+        {
+          "label": "Quite a lot",
+          "tags": [
+            "N03:1"
+          ]
+        },
+        {
+          "label": "Yes, and it's hard",
+          "tags": [
+            "N03:1",
+            "N04:1",
+            "S:soft"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C11",
+      "category": "C",
+      "domain": "D14",
+      "text": "How often do you say yes when you'd rather say no?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N14:1"
+          ]
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N14:2"
+          ]
+        },
+        {
+          "label": "Most days",
+          "tags": [
+            "N14:3"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-C12",
+      "category": "C",
+      "domain": "D15",
+      "text": "How do you feel about trying a short calming technique, like slow breathing?",
+      "format": "single",
+      "options": [
+        {
+          "label": "I'd like that",
+          "tags": [
+            "F:audio_qr"
+          ]
+        },
+        {
+          "label": "I'm open to it",
+          "tags": []
+        },
+        {
+          "label": "Not really for me",
+          "tags": [
+            "X:no_breathing"
+          ]
+        },
+        {
+          "label": "I've had trouble with breathing exercises before",
+          "tags": [
+            "X:no_breathing"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change. Breathing exercises are not suitable for everyone."
+    },
+    {
+      "id": "Q-D01",
+      "category": "D",
+      "domain": "D04",
+      "text": "How often do you find yourself going over the same thoughts again and again?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N02:1"
+          ]
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N02:2",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "Most days",
+          "tags": [
+            "N02:3",
+            "P1:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Not a measure of worry severity."
+    },
+    {
+      "id": "Q-D02",
+      "category": "D",
+      "domain": "D04",
+      "text": "When repetitive thoughts show up, what are they mostly about?",
+      "format": "single",
+      "options": [
+        {
+          "label": "What might happen",
+          "tags": [
+            "N02:1",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "Things that already happened",
+          "tags": [
+            "N02:1",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "Decisions I need to make",
+          "tags": [
+            "N01:1",
+            "N08:1"
+          ]
+        },
+        {
+          "label": "How I come across to others",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "A mix",
+          "tags": [
+            "N02:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-D03",
+      "category": "D",
+      "domain": "D04",
+      "text": "Do your thoughts tend to get busier at a particular time?",
+      "format": "single",
+      "options": [
+        {
+          "label": "At night",
+          "tags": [
+            "N13:1",
+            "N02:1",
+            "F:bedtime"
+          ]
+        },
+        {
+          "label": "In the morning",
+          "tags": []
+        },
+        {
+          "label": "When I'm not busy",
+          "tags": [
+            "N02:1"
+          ]
+        },
+        {
+          "label": "No particular time",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-D04",
+      "category": "D",
+      "domain": "D04",
+      "text": "When you've been thinking about something for a long time, do you usually end up with a plan?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes, usually",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N02:1"
+          ]
+        },
+        {
+          "label": "Rarely, I just go round in circles",
+          "tags": [
+            "N02:2",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "I'm not sure",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-D05",
+      "category": "D",
+      "domain": "D04",
+      "text": "How do you feel when you don't know how something will turn out?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Fine, I go with it",
+          "tags": []
+        },
+        {
+          "label": "A bit uneasy",
+          "tags": []
+        },
+        {
+          "label": "Quite uncomfortable",
+          "tags": [
+            "N02:1",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "I find it really hard",
+          "tags": [
+            "N02:2",
+            "P1:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-D06",
+      "category": "D",
+      "domain": "D04",
+      "text": "Some people feel that thinking things through helps them stay prepared. How true is that for you?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Not true",
+          "tags": []
+        },
+        {
+          "label": "A little true",
+          "tags": []
+        },
+        {
+          "label": "Mostly true",
+          "tags": [
+            "N02:1"
+          ]
+        },
+        {
+          "label": "Very true",
+          "tags": [
+            "N02:1",
+            "P1:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-D07",
+      "category": "D",
+      "domain": "D04",
+      "text": "How often do you check things again (messages, plans, details) to feel sure?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": []
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N02:1"
+          ]
+        },
+        {
+          "label": "A lot, and it takes up time",
+          "tags": [
+            "N02:1",
+            "S:soft"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Frequent checking can have many causes; the brand does not interpret it. Support information is shown for the highest option."
+    },
+    {
+      "id": "Q-D08",
+      "category": "D",
+      "domain": "D04",
+      "text": "How much does news or social media affect your mood or thoughts?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Not much",
+          "tags": []
+        },
+        {
+          "label": "A little",
+          "tags": []
+        },
+        {
+          "label": "Quite a lot",
+          "tags": [
+            "N02:1",
+            "X:screen_heavy"
+          ]
+        },
+        {
+          "label": "A lot",
+          "tags": [
+            "N02:1",
+            "N13:1",
+            "X:screen_heavy"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-D09",
+      "category": "D",
+      "domain": "D06",
+      "text": "When you overthink, which of these sounds most familiar?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Imagining the worst",
+          "tags": [
+            "N02:1"
+          ]
+        },
+        {
+          "label": "Guessing what others think",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "Telling myself I should have done better",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "Seeing things as all good or all bad",
+          "tags": []
+        },
+        {
+          "label": "None of these",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-D10",
+      "category": "D",
+      "domain": "D04",
+      "text": "Does writing things down help clear your head?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes, a lot",
+          "tags": [
+            "F:journal"
+          ]
+        },
+        {
+          "label": "A bit",
+          "tags": [
+            "F:journal"
+          ]
+        },
+        {
+          "label": "Not really",
+          "tags": [
+            "X:no_writing"
+          ]
+        },
+        {
+          "label": "I haven't tried",
+          "tags": []
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-D11",
+      "category": "D",
+      "domain": "D04",
+      "text": "What would you most like to be able to do with busy thoughts?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Sort them out",
+          "tags": [
+            "N01:2",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "Let them go",
+          "tags": [
+            "N02:2",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "Make decisions faster",
+          "tags": [
+            "N01:1",
+            "N08:1"
+          ]
+        },
+        {
+          "label": "Switch off at night",
+          "tags": [
+            "N13:2",
+            "N07:1",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "Understand where they come from",
+          "tags": [
+            "P6:1",
+            "N05:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-D12",
+      "category": "D",
+      "domain": "D06",
+      "text": "How often do you find it hard to make decisions, even small ones?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N01:1"
+          ]
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N01:2"
+          ]
+        },
+        {
+          "label": "Most days",
+          "tags": [
+            "N01:3"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-E01",
+      "category": "E",
+      "domain": "D07",
+      "text": "When something goes wrong, how do you usually talk to yourself?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Kindly, like a friend would",
+          "tags": []
+        },
+        {
+          "label": "Fairly, but firmly",
+          "tags": []
+        },
+        {
+          "label": "Quite harshly",
+          "tags": [
+            "N06:2"
+          ]
+        },
+        {
+          "label": "Very harshly",
+          "tags": [
+            "N06:3"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-E02",
+      "category": "E",
+      "domain": "D07",
+      "text": "Would you speak to a friend the way you speak to yourself after a mistake?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes",
+          "tags": []
+        },
+        {
+          "label": "Mostly",
+          "tags": []
+        },
+        {
+          "label": "Not really",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "Definitely not",
+          "tags": [
+            "N06:2"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-E03",
+      "category": "E",
+      "domain": "D07",
+      "text": "How do you feel about being kind to yourself?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Comfortable with it",
+          "tags": []
+        },
+        {
+          "label": "I'd like to be better at it",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "It feels a bit awkward",
+          "tags": [
+            "N06:1",
+            "X:sc_gentle"
+          ]
+        },
+        {
+          "label": "It feels uncomfortable or undeserved",
+          "tags": [
+            "N06:1",
+            "X:sc_gentle",
+            "S:soft"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-E04",
+      "category": "E",
+      "domain": "D07",
+      "text": "Some people believe being hard on themselves keeps them motivated. How true is that for you?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Not true",
+          "tags": []
+        },
+        {
+          "label": "A little",
+          "tags": []
+        },
+        {
+          "label": "Mostly",
+          "tags": [
+            "N06:1",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Very true",
+          "tags": [
+            "N06:2",
+            "P3:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-E05",
+      "category": "E",
+      "domain": "D12",
+      "text": "How easy is it to name things you like about yourself?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Easy",
+          "tags": []
+        },
+        {
+          "label": "Okay",
+          "tags": []
+        },
+        {
+          "label": "Hard",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "Very hard",
+          "tags": [
+            "N06:2"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Not a self-esteem measure."
+    },
+    {
+      "id": "Q-E06",
+      "category": "E",
+      "domain": "D07",
+      "text": "How often do you take time to look after your own needs?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Often",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Rarely",
+          "tags": [
+            "N13:1",
+            "N14:1"
+          ]
+        },
+        {
+          "label": "Almost never",
+          "tags": [
+            "N13:2",
+            "N14:1",
+            "P2:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-E07",
+      "category": "E",
+      "domain": "D07",
+      "text": "Do you expect yourself to get things just right?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Rarely",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": []
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N06:1",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Almost always",
+          "tags": [
+            "N06:2",
+            "P3:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-E08",
+      "category": "E",
+      "domain": "D12",
+      "text": "How easy is it for you to set limits with others (for example, saying no)?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Easy",
+          "tags": []
+        },
+        {
+          "label": "Okay",
+          "tags": []
+        },
+        {
+          "label": "Hard",
+          "tags": [
+            "N14:1",
+            "N06:1"
+          ]
+        },
+        {
+          "label": "Very hard",
+          "tags": [
+            "N14:1",
+            "N06:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-E09",
+      "category": "E",
+      "domain": "D07",
+      "text": "When you're struggling, what kind of support do you find most comforting?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Kind words",
+          "tags": [
+            "F:cards"
+          ]
+        },
+        {
+          "label": "Quiet time",
+          "tags": [
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Something physical (warm drink, blanket, a walk)",
+          "tags": []
+        },
+        {
+          "label": "Being with others",
+          "tags": []
+        },
+        {
+          "label": "Creative expression",
+          "tags": [
+            "P5:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-E10",
+      "category": "E",
+      "domain": "D07",
+      "text": "How would you like to relate to yourself in the future?",
+      "format": "single",
+      "options": [
+        {
+          "label": "More gently",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "More confidently",
+          "tags": [
+            "N06:1",
+            "N12:1"
+          ]
+        },
+        {
+          "label": "With more understanding",
+          "tags": [
+            "N05:1",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "With more balance",
+          "tags": [
+            "N06:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-E11",
+      "category": "E",
+      "domain": "D07",
+      "text": "How do you feel about imagination-based exercises (picturing a calm place or a kind presence)?",
+      "format": "single",
+      "options": [
+        {
+          "label": "I enjoy them",
+          "tags": [
+            "F:audio_qr"
+          ]
+        },
+        {
+          "label": "I'm open to them",
+          "tags": []
+        },
+        {
+          "label": "I find it hard to picture things",
+          "tags": [
+            "X:no_imagery"
+          ]
+        },
+        {
+          "label": "I'd rather not",
+          "tags": [
+            "X:no_imagery"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change. Some people cannot form mental images (aphantasia)."
+    },
+    {
+      "id": "Q-F01",
+      "category": "F",
+      "domain": "D11",
+      "text": "How clear do you feel about what matters most to you right now?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Very clear",
+          "tags": []
+        },
+        {
+          "label": "Somewhat clear",
+          "tags": []
+        },
+        {
+          "label": "Not very clear",
+          "tags": [
+            "N08:2",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "Not clear at all",
+          "tags": [
+            "N08:3",
+            "P6:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-F02",
+      "category": "F",
+      "domain": "D11",
+      "text": "Which areas of life would you most like to give more attention to? (Choose up to 2)",
+      "format": "multi2",
+      "options": [
+        {
+          "label": "Relationships",
+          "tags": []
+        },
+        {
+          "label": "Work or learning",
+          "tags": [
+            "N12:1"
+          ]
+        },
+        {
+          "label": "Health and rest",
+          "tags": [
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Fun and creativity",
+          "tags": [
+            "N11:1",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Personal growth",
+          "tags": [
+            "N12:1",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "Community or contribution",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-F03",
+      "category": "F",
+      "domain": "D18",
+      "text": "How much are you drawn to learning more about yourself?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Very much",
+          "tags": [
+            "N12:2",
+            "P6:2"
+          ]
+        },
+        {
+          "label": "Quite a bit",
+          "tags": [
+            "N12:1",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "A little",
+          "tags": []
+        },
+        {
+          "label": "Not right now",
+          "tags": []
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-F04",
+      "category": "F",
+      "domain": "D18",
+      "text": "What does growth mean to you at the moment?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Building confidence",
+          "tags": [
+            "N06:1",
+            "N12:1"
+          ]
+        },
+        {
+          "label": "Finding direction",
+          "tags": [
+            "N08:2"
+          ]
+        },
+        {
+          "label": "Building better habits",
+          "tags": [
+            "N10:2",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "Understanding myself",
+          "tags": [
+            "N05:1",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "Enjoying life more",
+          "tags": [
+            "N11:1",
+            "P5:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-F05",
+      "category": "F",
+      "domain": "D11",
+      "text": "How often do your days feel connected to what you care about?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Most days",
+          "tags": []
+        },
+        {
+          "label": "Often",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N08:1"
+          ]
+        },
+        {
+          "label": "Rarely",
+          "tags": [
+            "N08:2"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-F06",
+      "category": "F",
+      "domain": "D18",
+      "text": "How do you like to reflect on your progress?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Daily, briefly",
+          "tags": [
+            "F:tracker"
+          ]
+        },
+        {
+          "label": "Weekly",
+          "tags": [
+            "F:calendar"
+          ]
+        },
+        {
+          "label": "Monthly",
+          "tags": [
+            "F:calendar"
+          ]
+        },
+        {
+          "label": "Only when something changes",
+          "tags": []
+        },
+        {
+          "label": "I don't usually reflect on it",
+          "tags": [
+            "X:beginner"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-F07",
+      "category": "F",
+      "domain": "D12",
+      "text": "How often do you notice your own achievements, even small ones?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Often",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": []
+        },
+        {
+          "label": "Rarely",
+          "tags": [
+            "N06:1",
+            "N12:1"
+          ]
+        },
+        {
+          "label": "Almost never",
+          "tags": [
+            "N06:1",
+            "N12:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-F08",
+      "category": "F",
+      "domain": "D18",
+      "text": "Are you going through a change or transition at the moment?",
+      "format": "single",
+      "options": [
+        {
+          "label": "No",
+          "tags": []
+        },
+        {
+          "label": "A small one",
+          "tags": [
+            "N12:1"
+          ]
+        },
+        {
+          "label": "A big one (move, job, relationship, study)",
+          "tags": [
+            "N08:1",
+            "N03:1"
+          ]
+        },
+        {
+          "label": "Several at once",
+          "tags": [
+            "N03:2",
+            "S:soft"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-F09",
+      "category": "F",
+      "domain": "D11",
+      "text": "Which statement fits you best?",
+      "format": "single",
+      "options": [
+        {
+          "label": "I know where I'm heading",
+          "tags": []
+        },
+        {
+          "label": "I know what I value but not my next step",
+          "tags": [
+            "N08:1"
+          ]
+        },
+        {
+          "label": "I'm exploring and open",
+          "tags": [
+            "P6:1",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "I feel a bit lost",
+          "tags": [
+            "N08:2",
+            "P6:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-F10",
+      "category": "F",
+      "domain": "D18",
+      "text": "What helps you grow the most?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Reflecting quietly",
+          "tags": [
+            "F:journal"
+          ]
+        },
+        {
+          "label": "Trying new things",
+          "tags": [
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Talking with others",
+          "tags": [
+            "F:shared"
+          ]
+        },
+        {
+          "label": "Reading and learning",
+          "tags": [
+            "F:educational"
+          ]
+        },
+        {
+          "label": "Setting challenges",
+          "tags": [
+            "P7:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-F11",
+      "category": "F",
+      "domain": "D18",
+      "text": "If this month went well for you, what would be different? (optional, in your own words)",
+      "format": "text",
+      "options": [],
+      "essential": false,
+      "limitations": "Free text is not interpreted by the scoring engine; it is shown back to the user only, with consent."
+    },
+    {
+      "id": "Q-G01",
+      "category": "G",
+      "domain": "D13",
+      "text": "How easy is it for you to properly relax?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Easy",
+          "tags": []
+        },
+        {
+          "label": "Usually okay",
+          "tags": []
+        },
+        {
+          "label": "Hard",
+          "tags": [
+            "N07:2",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "Very hard",
+          "tags": [
+            "N07:3",
+            "P4:2"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-G02",
+      "category": "G",
+      "domain": "D13",
+      "text": "How rested do you usually feel when you wake up?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Well rested",
+          "tags": []
+        },
+        {
+          "label": "Okay",
+          "tags": []
+        },
+        {
+          "label": "Often tired",
+          "tags": [
+            "N13:2",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "Almost always tired",
+          "tags": [
+            "N13:2",
+            "P4:1",
+            "S:soft"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Persistent tiredness can have medical causes; the brand does not assess sleep disorders."
+    },
+    {
+      "id": "Q-G03",
+      "category": "G",
+      "domain": "D13",
+      "text": "What tends to keep your mind busy at bedtime?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Nothing much",
+          "tags": []
+        },
+        {
+          "label": "Tomorrow's to-do list",
+          "tags": [
+            "N01:1",
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Worries",
+          "tags": [
+            "N02:1",
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Replaying the day",
+          "tags": [
+            "N02:1",
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Screens or messages",
+          "tags": [
+            "X:screen_heavy",
+            "N13:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-G04",
+      "category": "G",
+      "domain": "D13",
+      "text": "Do you have a regular wind-down routine before sleep?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes, and it works",
+          "tags": []
+        },
+        {
+          "label": "Sort of",
+          "tags": [
+            "N09:1"
+          ]
+        },
+        {
+          "label": "Not really",
+          "tags": [
+            "N09:1",
+            "N13:1",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "My evenings are too unpredictable",
+          "tags": [
+            "N09:1",
+            "X:unpredictable"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-G05",
+      "category": "G",
+      "domain": "D13",
+      "text": "When you have free time, how often do you actually rest rather than fill it?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Often",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Rarely",
+          "tags": [
+            "N13:2",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Free time? What's that?",
+          "tags": [
+            "N13:2",
+            "N14:2",
+            "P3:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-G06",
+      "category": "G",
+      "domain": "D13",
+      "text": "What kind of rest appeals to you most?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Quiet and still",
+          "tags": [
+            "P4:1"
+          ]
+        },
+        {
+          "label": "Gentle movement",
+          "tags": []
+        },
+        {
+          "label": "Being in nature",
+          "tags": [
+            "M:nature"
+          ]
+        },
+        {
+          "label": "Creative and absorbing",
+          "tags": [
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Social and fun",
+          "tags": []
+        },
+        {
+          "label": "Doing nothing at all",
+          "tags": [
+            "P4:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-G07",
+      "category": "G",
+      "domain": "D13",
+      "text": "Do you feel guilty when you rest?",
+      "format": "single",
+      "options": [
+        {
+          "label": "No",
+          "tags": []
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "Often",
+          "tags": [
+            "N06:1",
+            "N13:1",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "Always",
+          "tags": [
+            "N06:2",
+            "N13:1",
+            "P3:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-G08",
+      "category": "G",
+      "domain": "D13",
+      "text": "Where do you feel physical tension most often?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Shoulders or neck",
+          "tags": [
+            "N07:1"
+          ]
+        },
+        {
+          "label": "Jaw or face",
+          "tags": [
+            "N07:1"
+          ]
+        },
+        {
+          "label": "Stomach",
+          "tags": [
+            "N07:1"
+          ]
+        },
+        {
+          "label": "All over",
+          "tags": [
+            "N07:2"
+          ]
+        },
+        {
+          "label": "I don't really notice tension",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Pain or new symptoms should be checked by a doctor."
+    },
+    {
+      "id": "Q-G09",
+      "category": "G",
+      "domain": "D13",
+      "text": "How much screen time do you have in the hour before bed?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Little or none",
+          "tags": []
+        },
+        {
+          "label": "Some",
+          "tags": []
+        },
+        {
+          "label": "Most of the hour",
+          "tags": [
+            "X:screen_heavy",
+            "N13:1"
+          ]
+        },
+        {
+          "label": "I fall asleep with my phone",
+          "tags": [
+            "X:screen_heavy",
+            "N13:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-G10",
+      "category": "G",
+      "domain": "D13",
+      "text": "Would you like help building a short bedtime ritual?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes please",
+          "tags": [
+            "F:bedtime",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "Maybe",
+          "tags": [
+            "F:bedtime"
+          ]
+        },
+        {
+          "label": "No, thanks",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-G11",
+      "category": "G",
+      "domain": "D09",
+      "text": "Have you tried mindfulness or grounding exercises before?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes, and I like them",
+          "tags": [
+            "F:audio_qr"
+          ]
+        },
+        {
+          "label": "Yes, but they didn't suit me",
+          "tags": [
+            "X:short_practices"
+          ]
+        },
+        {
+          "label": "No, but I'm curious",
+          "tags": [
+            "X:beginner"
+          ]
+        },
+        {
+          "label": "No, and I'm not interested",
+          "tags": [
+            "X:no_mindfulness"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H01",
+      "category": "H",
+      "domain": "D18",
+      "text": "How do you feel about writing as a way to reflect?",
+      "format": "single",
+      "options": [
+        {
+          "label": "I love writing",
+          "tags": [
+            "F:journal",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Short notes are fine",
+          "tags": [
+            "F:short_sheet"
+          ]
+        },
+        {
+          "label": "I prefer ticking or circling",
+          "tags": [
+            "F:worksheet",
+            "X:low_writing"
+          ]
+        },
+        {
+          "label": "I'd rather not write",
+          "tags": [
+            "X:no_writing",
+            "F:visual"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H02",
+      "category": "H",
+      "domain": "D18",
+      "text": "Which style of prompt suits you best?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Open questions to explore",
+          "tags": [
+            "F:journal",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "Fill-in-the-blank sentences",
+          "tags": [
+            "F:worksheet"
+          ]
+        },
+        {
+          "label": "Checklists and choices",
+          "tags": [
+            "F:worksheet",
+            "X:low_writing"
+          ]
+        },
+        {
+          "label": "Drawing or mapping",
+          "tags": [
+            "F:visual",
+            "P5:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H03",
+      "category": "H",
+      "domain": "D18",
+      "text": "Do you enjoy creative activities like drawing, colouring or collage?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes, a lot",
+          "tags": [
+            "P5:2",
+            "F:visual",
+            "N11:1"
+          ]
+        },
+        {
+          "label": "Sometimes",
+          "tags": [
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Not really",
+          "tags": []
+        },
+        {
+          "label": "I'd like to try",
+          "tags": [
+            "P5:1",
+            "N11:1"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H04",
+      "category": "H",
+      "domain": "D18",
+      "text": "How much structure do you like in a journal?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Lots, tell me exactly what to do",
+          "tags": [
+            "F:structured",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "Some guidance",
+          "tags": []
+        },
+        {
+          "label": "Mostly blank space",
+          "tags": [
+            "F:open",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "A mix",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H05",
+      "category": "H",
+      "domain": "D18",
+      "text": "How long do you like each journaling session to be?",
+      "format": "single",
+      "options": [
+        {
+          "label": "2–3 minutes",
+          "tags": [
+            "T:2"
+          ]
+        },
+        {
+          "label": "5–10 minutes",
+          "tags": [
+            "T:5"
+          ]
+        },
+        {
+          "label": "15–20 minutes",
+          "tags": [
+            "T:10"
+          ]
+        },
+        {
+          "label": "As long as I feel like",
+          "tags": [
+            "T:20"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H06",
+      "category": "H",
+      "domain": "D01",
+      "text": "Would you enjoy expressing feelings through colours, shapes or symbols?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes",
+          "tags": [
+            "F:visual",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Maybe",
+          "tags": [
+            "F:visual"
+          ]
+        },
+        {
+          "label": "No",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H07",
+      "category": "H",
+      "domain": "D18",
+      "text": "How private do you want your journal to feel?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Very private",
+          "tags": [
+            "F:discreet"
+          ]
+        },
+        {
+          "label": "I might share some bits",
+          "tags": []
+        },
+        {
+          "label": "I'd like to share with someone",
+          "tags": [
+            "F:shared"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H08",
+      "category": "H",
+      "domain": "D18",
+      "text": "Which look do you prefer for printables?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Minimal and clean",
+          "tags": []
+        },
+        {
+          "label": "Soft and calming",
+          "tags": []
+        },
+        {
+          "label": "Bright and playful",
+          "tags": [
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Natural or earthy",
+          "tags": []
+        },
+        {
+          "label": "No preference",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H09",
+      "category": "H",
+      "domain": "D18",
+      "text": "Do you like prompts that include a short explanation of why they help?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes, I like knowing why",
+          "tags": [
+            "F:educational"
+          ]
+        },
+        {
+          "label": "A sentence is enough",
+          "tags": []
+        },
+        {
+          "label": "No, just the prompt",
+          "tags": [
+            "F:minimal_text"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-H10",
+      "category": "H",
+      "domain": "D18",
+      "text": "Have you started journals before and stopped?",
+      "format": "single",
+      "options": [
+        {
+          "label": "No",
+          "tags": []
+        },
+        {
+          "label": "Once or twice",
+          "tags": [
+            "N10:1"
+          ]
+        },
+        {
+          "label": "Many times",
+          "tags": [
+            "N10:2",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "I've never started one",
+          "tags": [
+            "X:beginner"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Stopping is common and not a failing."
+    },
+    {
+      "id": "Q-H11",
+      "category": "H",
+      "domain": "D18",
+      "text": "What would make you more likely to keep using a journal?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Short entries",
+          "tags": [
+            "T:2"
+          ]
+        },
+        {
+          "label": "Reminders",
+          "tags": [
+            "N10:1"
+          ]
+        },
+        {
+          "label": "Variety",
+          "tags": [
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Seeing progress",
+          "tags": [
+            "F:tracker"
+          ]
+        },
+        {
+          "label": "Undated pages with no pressure",
+          "tags": [
+            "F:undated"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I01",
+      "category": "I",
+      "domain": "D13",
+      "text": "Would you like a music or audio experience to go with your printable?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes",
+          "tags": [
+            "F:audio_qr"
+          ]
+        },
+        {
+          "label": "Maybe",
+          "tags": []
+        },
+        {
+          "label": "No, I prefer silence",
+          "tags": [
+            "M:silence"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I02",
+      "category": "I",
+      "domain": "D13",
+      "text": "What kind of sound helps you relax or focus? (Choose up to 2)",
+      "format": "multi2",
+      "options": [
+        {
+          "label": "Soft piano",
+          "tags": [
+            "M:piano"
+          ]
+        },
+        {
+          "label": "Ambient soundscapes",
+          "tags": [
+            "M:ambient"
+          ]
+        },
+        {
+          "label": "Nature sounds (rain, birds, waves)",
+          "tags": [
+            "M:nature"
+          ]
+        },
+        {
+          "label": "Lo-fi beats",
+          "tags": [
+            "M:lofi"
+          ]
+        },
+        {
+          "label": "Gentle acoustic",
+          "tags": [
+            "M:acoustic"
+          ]
+        },
+        {
+          "label": "Upbeat music",
+          "tags": [
+            "M:upbeat"
+          ]
+        },
+        {
+          "label": "Silence",
+          "tags": [
+            "M:silence"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I03",
+      "category": "I",
+      "domain": "D13",
+      "text": "When would you most likely listen?",
+      "format": "single",
+      "options": [
+        {
+          "label": "While journaling",
+          "tags": [
+            "M:focus"
+          ]
+        },
+        {
+          "label": "To unwind in the evening",
+          "tags": [
+            "M:unwind"
+          ]
+        },
+        {
+          "label": "To fall asleep",
+          "tags": [
+            "M:sleep"
+          ]
+        },
+        {
+          "label": "During a break",
+          "tags": [
+            "M:break"
+          ]
+        },
+        {
+          "label": "While moving or walking",
+          "tags": [
+            "M:upbeat"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I04",
+      "category": "I",
+      "domain": "D13",
+      "text": "How long would you like an audio session to be?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Under 5 minutes",
+          "tags": [
+            "T:2"
+          ]
+        },
+        {
+          "label": "5–10 minutes",
+          "tags": [
+            "T:5"
+          ]
+        },
+        {
+          "label": "10–20 minutes",
+          "tags": [
+            "T:10"
+          ]
+        },
+        {
+          "label": "Longer, as background",
+          "tags": [
+            "T:20"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I05",
+      "category": "I",
+      "domain": "D09",
+      "text": "Would you like spoken guidance in audio, or music only?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Gentle spoken guidance",
+          "tags": [
+            "M:spoken"
+          ]
+        },
+        {
+          "label": "A few words, then music",
+          "tags": [
+            "M:spoken_light"
+          ]
+        },
+        {
+          "label": "Music only",
+          "tags": [
+            "M:music_only"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I06",
+      "category": "I",
+      "domain": "D13",
+      "text": "How do you feel about sounds like rain, waves or birdsong?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Love them",
+          "tags": [
+            "M:nature"
+          ]
+        },
+        {
+          "label": "They're okay",
+          "tags": []
+        },
+        {
+          "label": "Not for me",
+          "tags": [
+            "M:no_nature"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I07",
+      "category": "I",
+      "domain": "D13",
+      "text": "What tempo feels best when you want to calm down?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Very slow and spacious",
+          "tags": [
+            "M:slow"
+          ]
+        },
+        {
+          "label": "Slow and steady",
+          "tags": [
+            "M:slow"
+          ]
+        },
+        {
+          "label": "Medium",
+          "tags": [
+            "M:medium"
+          ]
+        },
+        {
+          "label": "Whatever I enjoy",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I08",
+      "category": "I",
+      "domain": "D13",
+      "text": "Do you ever find certain music distracting or irritating when you're trying to relax?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Lyrics distract me",
+          "tags": [
+            "M:instrumental"
+          ]
+        },
+        {
+          "label": "Repetitive sounds bother me",
+          "tags": [
+            "M:no_loops"
+          ]
+        },
+        {
+          "label": "High-pitched sounds bother me",
+          "tags": [
+            "M:soft"
+          ]
+        },
+        {
+          "label": "Not really",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I09",
+      "category": "I",
+      "domain": "D13",
+      "text": "How do you usually listen?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Headphones",
+          "tags": []
+        },
+        {
+          "label": "Speaker",
+          "tags": []
+        },
+        {
+          "label": "Phone speaker",
+          "tags": [
+            "M:simple_mix"
+          ]
+        },
+        {
+          "label": "I don't usually listen to audio",
+          "tags": [
+            "M:silence"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-I10",
+      "category": "I",
+      "domain": "D09",
+      "text": "Would you like audio that helps you pace slow breathing?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes",
+          "tags": [
+            "M:breath_paced"
+          ]
+        },
+        {
+          "label": "Maybe",
+          "tags": []
+        },
+        {
+          "label": "No",
+          "tags": [
+            "X:no_breathing"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change. Breath pacing is optional and should be comfortable."
+    },
+    {
+      "id": "Q-J01",
+      "category": "J",
+      "domain": "D14",
+      "text": "What would you most like to work on over the next month?",
+      "format": "single",
+      "options": [
+        {
+          "label": "A calmer, clearer mind",
+          "tags": [
+            "N01:2",
+            "N02:1",
+            "P1:2"
+          ]
+        },
+        {
+          "label": "More energy and less burnout",
+          "tags": [
+            "N04:2",
+            "P2:2"
+          ]
+        },
+        {
+          "label": "Better balance between work and life",
+          "tags": [
+            "N14:2",
+            "P3:2"
+          ]
+        },
+        {
+          "label": "More rest and better wind-down",
+          "tags": [
+            "N13:2",
+            "N07:1",
+            "P4:2"
+          ]
+        },
+        {
+          "label": "Expressing myself creatively",
+          "tags": [
+            "N11:2",
+            "P5:2"
+          ]
+        },
+        {
+          "label": "Understanding myself better",
+          "tags": [
+            "N05:1",
+            "N12:1",
+            "P6:2"
+          ]
+        },
+        {
+          "label": "Building steady habits",
+          "tags": [
+            "N09:1",
+            "N10:2",
+            "P7:2"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-J02",
+      "category": "J",
+      "domain": "D14",
+      "text": "And is there a second thing you'd like to work on? (optional)",
+      "format": "single",
+      "options": [
+        {
+          "label": "A calmer, clearer mind",
+          "tags": [
+            "N01:1",
+            "P1:1"
+          ]
+        },
+        {
+          "label": "More energy",
+          "tags": [
+            "N04:1",
+            "P2:1"
+          ]
+        },
+        {
+          "label": "Better balance",
+          "tags": [
+            "N14:1",
+            "P3:1"
+          ]
+        },
+        {
+          "label": "More rest",
+          "tags": [
+            "N13:1",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "Creative expression",
+          "tags": [
+            "N11:1",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Self-understanding",
+          "tags": [
+            "N12:1",
+            "P6:1"
+          ]
+        },
+        {
+          "label": "Steady habits",
+          "tags": [
+            "N10:1",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "No second goal",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-J03",
+      "category": "J",
+      "domain": "D17",
+      "text": "How do you usually get on with new routines?",
+      "format": "single",
+      "options": [
+        {
+          "label": "I stick with them",
+          "tags": []
+        },
+        {
+          "label": "I start strong then fade",
+          "tags": [
+            "N10:2",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "I struggle to start",
+          "tags": [
+            "N10:1",
+            "N09:1"
+          ]
+        },
+        {
+          "label": "I prefer to be flexible",
+          "tags": []
+        }
+      ],
+      "essential": true,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-J04",
+      "category": "J",
+      "domain": "D14",
+      "text": "How would you like to approach your goal?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Small daily steps",
+          "tags": [
+            "F:tracker",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "A weekly focus",
+          "tags": [
+            "F:calendar"
+          ]
+        },
+        {
+          "label": "Flexible, when I can",
+          "tags": [
+            "F:undated"
+          ]
+        },
+        {
+          "label": "A clear 30-day plan",
+          "tags": [
+            "F:calendar",
+            "P7:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-J05",
+      "category": "J",
+      "domain": "D17",
+      "text": "Which habit would you most like to build?",
+      "format": "single",
+      "options": [
+        {
+          "label": "A regular wind-down",
+          "tags": [
+            "N13:1",
+            "P4:1"
+          ]
+        },
+        {
+          "label": "A morning routine",
+          "tags": [
+            "N09:1",
+            "P7:1"
+          ]
+        },
+        {
+          "label": "Moving more",
+          "tags": [
+            "N10:1"
+          ]
+        },
+        {
+          "label": "Journaling regularly",
+          "tags": [
+            "N11:1",
+            "N10:1"
+          ]
+        },
+        {
+          "label": "Less screen time",
+          "tags": [
+            "N13:1",
+            "X:screen_heavy"
+          ]
+        },
+        {
+          "label": "Taking breaks",
+          "tags": [
+            "N14:1",
+            "N13:1"
+          ]
+        },
+        {
+          "label": "None in particular",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-J06",
+      "category": "J",
+      "domain": "D14",
+      "text": "How do you feel when you miss a day of something you planned?",
+      "format": "single",
+      "options": [
+        {
+          "label": "It's fine, I carry on",
+          "tags": []
+        },
+        {
+          "label": "A bit disappointed",
+          "tags": []
+        },
+        {
+          "label": "I tend to give up",
+          "tags": [
+            "N10:2",
+            "N06:1"
+          ]
+        },
+        {
+          "label": "I'm hard on myself",
+          "tags": [
+            "N06:2"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-J07",
+      "category": "J",
+      "domain": "D14",
+      "text": "What helps you stay motivated?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Seeing progress",
+          "tags": [
+            "F:tracker"
+          ]
+        },
+        {
+          "label": "Rewards",
+          "tags": []
+        },
+        {
+          "label": "Doing it with others",
+          "tags": [
+            "F:shared"
+          ]
+        },
+        {
+          "label": "Knowing why it matters",
+          "tags": [
+            "F:educational"
+          ]
+        },
+        {
+          "label": "Variety",
+          "tags": [
+            "P5:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-J08",
+      "category": "J",
+      "domain": "D14",
+      "text": "How big a change are you looking for right now?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Tiny tweaks",
+          "tags": [
+            "T:2"
+          ]
+        },
+        {
+          "label": "A few small changes",
+          "tags": [
+            "T:5"
+          ]
+        },
+        {
+          "label": "A real reset",
+          "tags": [
+            "T:10"
+          ]
+        },
+        {
+          "label": "A big project",
+          "tags": [
+            "T:20"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-J09",
+      "category": "J",
+      "domain": "D14",
+      "text": "When would you like to start?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Today",
+          "tags": []
+        },
+        {
+          "label": "This week",
+          "tags": []
+        },
+        {
+          "label": "At the start of next month",
+          "tags": [
+            "F:calendar"
+          ]
+        },
+        {
+          "label": "No rush",
+          "tags": [
+            "F:undated"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-J10",
+      "category": "J",
+      "domain": "D18",
+      "text": "How will you know things are getting better for you? (Choose any)",
+      "format": "multi",
+      "options": [
+        {
+          "label": "I'll feel calmer",
+          "tags": [
+            "N07:1"
+          ]
+        },
+        {
+          "label": "I'll sleep or rest better",
+          "tags": [
+            "N13:1"
+          ]
+        },
+        {
+          "label": "I'll be kinder to myself",
+          "tags": [
+            "N06:1"
+          ]
+        },
+        {
+          "label": "I'll have more energy",
+          "tags": [
+            "N04:1"
+          ]
+        },
+        {
+          "label": "I'll feel clearer",
+          "tags": [
+            "N01:1"
+          ]
+        },
+        {
+          "label": "I'll be doing more of what matters",
+          "tags": [
+            "N08:1"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K01",
+      "category": "K",
+      "domain": "D18",
+      "text": "Which format sounds most appealing to you?",
+      "format": "single",
+      "options": [
+        {
+          "label": "A guided journal",
+          "tags": [
+            "F:journal"
+          ]
+        },
+        {
+          "label": "Short worksheets",
+          "tags": [
+            "F:worksheet"
+          ]
+        },
+        {
+          "label": "Pocket cards",
+          "tags": [
+            "F:cards"
+          ]
+        },
+        {
+          "label": "A planner or tracker",
+          "tags": [
+            "F:planner"
+          ]
+        },
+        {
+          "label": "Visual or creative pages",
+          "tags": [
+            "F:visual",
+            "P5:1"
+          ]
+        },
+        {
+          "label": "Audio with a printable",
+          "tags": [
+            "F:audio_qr"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K02",
+      "category": "K",
+      "domain": "D18",
+      "text": "How many pages feels right for you?",
+      "format": "single",
+      "options": [
+        {
+          "label": "1–3 pages",
+          "tags": [
+            "F:short_sheet",
+            "T:2"
+          ]
+        },
+        {
+          "label": "5–10 pages",
+          "tags": [
+            "T:5"
+          ]
+        },
+        {
+          "label": "10–30 pages",
+          "tags": [
+            "T:10"
+          ]
+        },
+        {
+          "label": "A full workbook",
+          "tags": [
+            "T:20"
+          ]
+        }
+      ],
+      "essential": true,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K03",
+      "category": "K",
+      "domain": "D18",
+      "text": "Would you prefer a 7-day, 30-day or open-ended product?",
+      "format": "single",
+      "options": [
+        {
+          "label": "7 days",
+          "tags": [
+            "F:7day"
+          ]
+        },
+        {
+          "label": "30 days",
+          "tags": [
+            "F:30day"
+          ]
+        },
+        {
+          "label": "Open-ended, undated",
+          "tags": [
+            "F:undated"
+          ]
+        },
+        {
+          "label": "Not sure",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K04",
+      "category": "K",
+      "domain": "D18",
+      "text": "How much text do you like on a page?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Very little",
+          "tags": [
+            "F:minimal_text"
+          ]
+        },
+        {
+          "label": "A short explanation",
+          "tags": []
+        },
+        {
+          "label": "Detailed guidance",
+          "tags": [
+            "F:educational"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K05",
+      "category": "K",
+      "domain": "D18",
+      "text": "Do you have any accessibility preferences? (Choose any)",
+      "format": "multi",
+      "options": [
+        {
+          "label": "Large print",
+          "tags": [
+            "F:large_print"
+          ]
+        },
+        {
+          "label": "High contrast",
+          "tags": [
+            "F:high_contrast"
+          ]
+        },
+        {
+          "label": "Dyslexia-friendly font",
+          "tags": [
+            "F:dyslexia"
+          ]
+        },
+        {
+          "label": "Screen-reader friendly digital version",
+          "tags": [
+            "F:accessible_pdf"
+          ]
+        },
+        {
+          "label": "None",
+          "tags": []
+        }
+      ],
+      "essential": true,
+      "limitations": "Optional disclosure; never required."
+    },
+    {
+      "id": "Q-K06",
+      "category": "K",
+      "domain": "D18",
+      "text": "Would you like your products dated or undated?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Dated",
+          "tags": [
+            "F:dated"
+          ]
+        },
+        {
+          "label": "Undated",
+          "tags": [
+            "F:undated"
+          ]
+        },
+        {
+          "label": "No preference",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K07",
+      "category": "K",
+      "domain": "D18",
+      "text": "Would you like a free taster resource first?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes",
+          "tags": [
+            "F:free_first"
+          ]
+        },
+        {
+          "label": "No, show me the full products",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K08",
+      "category": "K",
+      "domain": "D18",
+      "text": "Who is this for?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Me",
+          "tags": []
+        },
+        {
+          "label": "A gift for someone else",
+          "tags": [
+            "F:gift"
+          ]
+        },
+        {
+          "label": "Both",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K09",
+      "category": "K",
+      "domain": "D18",
+      "text": "Which size do you prefer?",
+      "format": "single",
+      "options": [
+        {
+          "label": "A4 / US Letter",
+          "tags": []
+        },
+        {
+          "label": "A5 (half size)",
+          "tags": [
+            "F:a5"
+          ]
+        },
+        {
+          "label": "Pocket cards",
+          "tags": [
+            "F:cards"
+          ]
+        },
+        {
+          "label": "No preference",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-K10",
+      "category": "K",
+      "domain": "D18",
+      "text": "Would you like a short explanation of the ideas behind your products?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Yes",
+          "tags": [
+            "F:educational"
+          ]
+        },
+        {
+          "label": "Just a line or two",
+          "tags": []
+        },
+        {
+          "label": "No thanks",
+          "tags": [
+            "F:minimal_text"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    }
+  ],
+  "products": [
+    {
+      "id": "PRD-MC-01",
+      "name": "Brain Dump Journal",
+      "collection": "MC",
+      "needs": [
+        "N01",
+        "N02"
+      ],
+      "formats": [
+        "journal",
+        "worksheet"
+      ],
+      "time": "5–8 min",
+      "pages": 14,
+      "profiles": [
+        "P1",
+        "P3"
+      ],
+      "music": "MUS-03",
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-MC-02",
+      "name": "Overthinking Reflection Workbook (7 days)",
+      "collection": "MC",
+      "needs": [
+        "N02",
+        "N01"
+      ],
+      "formats": [
+        "journal",
+        "7day"
+      ],
+      "time": "10 min/day",
+      "pages": 22,
+      "profiles": [
+        "P1"
+      ],
+      "music": "MUS-01",
+      "gentle": false,
+      "claim_tier": 4,
+      "claim_label": "Design hypothesis (built on research-supported principles)",
+      "clinical_review": "Recommended"
+    },
+    {
+      "id": "PRD-MC-03",
+      "name": "Thought Examination Worksheets",
+      "collection": "MC",
+      "needs": [
+        "N02",
+        "N06"
+      ],
+      "formats": [
+        "worksheet"
+      ],
+      "time": "5–12 min per sheet",
+      "pages": 10,
+      "profiles": [
+        "P1",
+        "P6"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 2,
+      "claim_label": "Research-supported technique (in clinical contexts)",
+      "clinical_review": "Recommended"
+    },
+    {
+      "id": "PRD-MC-04",
+      "name": "Decision Clarity Journal",
+      "collection": "MC",
+      "needs": [
+        "N01",
+        "N08"
+      ],
+      "formats": [
+        "journal",
+        "worksheet"
+      ],
+      "time": "15–25 min per decision",
+      "pages": 12,
+      "profiles": [
+        "P1",
+        "P6",
+        "P3"
+      ],
+      "music": "MUS-02",
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-MC-05",
+      "name": "Mental Clutter Reset (5-minute sheets)",
+      "collection": "MC",
+      "needs": [
+        "N01",
+        "N14"
+      ],
+      "formats": [
+        "short_sheet",
+        "worksheet"
+      ],
+      "time": "5 min",
+      "pages": 6,
+      "profiles": [
+        "P3",
+        "P1"
+      ],
+      "music": "MUS-03",
+      "gentle": true,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-EA-01",
+      "name": "Daily Emotional Check-in",
+      "collection": "EA",
+      "needs": [
+        "N05"
+      ],
+      "formats": [
+        "tracker",
+        "calendar",
+        "visual"
+      ],
+      "time": "1 min/day",
+      "pages": 8,
+      "profiles": [
+        "P6",
+        "P7",
+        "P2"
+      ],
+      "music": null,
+      "gentle": true,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-EA-02",
+      "name": "Mood Reflection Journal",
+      "collection": "EA",
+      "needs": [
+        "N05",
+        "N11"
+      ],
+      "formats": [
+        "journal"
+      ],
+      "time": "10–15 min",
+      "pages": 30,
+      "profiles": [
+        "P6",
+        "P5"
+      ],
+      "music": "MUS-02",
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-EA-03",
+      "name": "Emotion Identification Worksheets",
+      "collection": "EA",
+      "needs": [
+        "N05"
+      ],
+      "formats": [
+        "worksheet",
+        "visual"
+      ],
+      "time": "5 min per sheet",
+      "pages": 8,
+      "profiles": [
+        "P6",
+        "P5",
+        "P2"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-EA-04",
+      "name": "Emotional Needs Journal",
+      "collection": "EA",
+      "needs": [
+        "N05",
+        "N04",
+        "N13"
+      ],
+      "formats": [
+        "journal"
+      ],
+      "time": "4 min/day",
+      "pages": 20,
+      "profiles": [
+        "P2",
+        "P6"
+      ],
+      "music": "MUS-04",
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-EA-05",
+      "name": "Personal Reflection Cards",
+      "collection": "EA",
+      "needs": [
+        "N05",
+        "N11",
+        "N12"
+      ],
+      "formats": [
+        "cards"
+      ],
+      "time": "1–2 min",
+      "pages": 10,
+      "profiles": [
+        "P5",
+        "P6"
+      ],
+      "music": null,
+      "gentle": true,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-SR-01",
+      "name": "Everyday Stress Reflection",
+      "collection": "SR",
+      "needs": [
+        "N03",
+        "N14"
+      ],
+      "formats": [
+        "worksheet",
+        "journal"
+      ],
+      "time": "10–15 min",
+      "pages": 12,
+      "profiles": [
+        "P3",
+        "P2"
+      ],
+      "music": "MUS-02",
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-SR-02",
+      "name": "Stress Trigger Journal (14 days)",
+      "collection": "SR",
+      "needs": [
+        "N03",
+        "N05"
+      ],
+      "formats": [
+        "tracker",
+        "journal"
+      ],
+      "time": "3 min/day for 14 days",
+      "pages": 20,
+      "profiles": [
+        "P3",
+        "P1"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-SR-03",
+      "name": "Grounding Activity Cards",
+      "collection": "SR",
+      "needs": [
+        "N03",
+        "N07",
+        "N02"
+      ],
+      "formats": [
+        "cards",
+        "audio_qr"
+      ],
+      "time": "1–3 min",
+      "pages": 7,
+      "profiles": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "music": "MUS-05",
+      "gentle": true,
+      "claim_tier": 2,
+      "claim_label": "Research-supported technique (component of tested programmes)",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-SR-04",
+      "name": "Personal Relaxation Planner",
+      "collection": "SR",
+      "needs": [
+        "N07",
+        "N13"
+      ],
+      "formats": [
+        "planner",
+        "audio_qr"
+      ],
+      "time": "10 min planning + 2–10 min practices",
+      "pages": 14,
+      "profiles": [
+        "P4",
+        "P3"
+      ],
+      "music": "MUS-06",
+      "gentle": false,
+      "claim_tier": 2,
+      "claim_label": "Research-supported technique (relaxation methods); planner untested",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-SR-05",
+      "name": "Daily Unwind Worksheets",
+      "collection": "SR",
+      "needs": [
+        "N07",
+        "N13",
+        "N14"
+      ],
+      "formats": [
+        "short_sheet",
+        "worksheet"
+      ],
+      "time": "5–7 min",
+      "pages": 9,
+      "profiles": [
+        "P4",
+        "P3",
+        "P2"
+      ],
+      "music": "MUS-06",
+      "gentle": true,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-SC-01",
+      "name": "Self-Compassion Journal (21 days)",
+      "collection": "SC",
+      "needs": [
+        "N06"
+      ],
+      "formats": [
+        "journal"
+      ],
+      "time": "5 min/day",
+      "pages": 28,
+      "profiles": [
+        "P2",
+        "P6"
+      ],
+      "music": "MUS-04",
+      "gentle": false,
+      "claim_tier": 4,
+      "claim_label": "Design hypothesis (built on research-supported principles)",
+      "clinical_review": "Recommended"
+    },
+    {
+      "id": "PRD-SC-02",
+      "name": "Personal Strengths Workbook",
+      "collection": "SC",
+      "needs": [
+        "N06",
+        "N12"
+      ],
+      "formats": [
+        "journal",
+        "worksheet"
+      ],
+      "time": "5–10 min",
+      "pages": 16,
+      "profiles": [
+        "P6",
+        "P3"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-SC-03",
+      "name": "Self-Critical Thinking Reflection",
+      "collection": "SC",
+      "needs": [
+        "N06"
+      ],
+      "formats": [
+        "worksheet"
+      ],
+      "time": "8–12 min",
+      "pages": 12,
+      "profiles": [
+        "P6",
+        "P3",
+        "P2"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 4,
+      "claim_label": "Design hypothesis (built on research-supported principles)",
+      "clinical_review": "Recommended"
+    },
+    {
+      "id": "PRD-SC-04",
+      "name": "Kindness-to-Self Cards",
+      "collection": "SC",
+      "needs": [
+        "N06",
+        "N04"
+      ],
+      "formats": [
+        "cards"
+      ],
+      "time": "Under 1 min",
+      "pages": 7,
+      "profiles": [
+        "P2",
+        "P5"
+      ],
+      "music": "MUS-04",
+      "gentle": true,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-SC-05",
+      "name": "Personal Boundaries Reflection",
+      "collection": "SC",
+      "needs": [
+        "N14",
+        "N06"
+      ],
+      "formats": [
+        "worksheet",
+        "journal"
+      ],
+      "time": "10 min",
+      "pages": 12,
+      "profiles": [
+        "P3",
+        "P2"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "Recommended"
+    },
+    {
+      "id": "PRD-PG-01",
+      "name": "Values Discovery Workbook",
+      "collection": "PG",
+      "needs": [
+        "N08",
+        "N12"
+      ],
+      "formats": [
+        "journal",
+        "worksheet"
+      ],
+      "time": "15 min + 3 min/day",
+      "pages": 18,
+      "profiles": [
+        "P6",
+        "P5"
+      ],
+      "music": "MUS-02",
+      "gentle": false,
+      "claim_tier": 2,
+      "claim_label": "Research-supported technique (component of ACT/DWM)",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-PG-02",
+      "name": "Personal Goals Planner (30 days)",
+      "collection": "PG",
+      "needs": [
+        "N08",
+        "N10",
+        "N12"
+      ],
+      "formats": [
+        "planner",
+        "30day"
+      ],
+      "time": "2 min/day",
+      "pages": 16,
+      "profiles": [
+        "P7",
+        "P3"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 2,
+      "claim_label": "Research-supported technique (goal-setting principles)",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-PG-03",
+      "name": "Small Wins Journal",
+      "collection": "PG",
+      "needs": [
+        "N12",
+        "N06",
+        "N10"
+      ],
+      "formats": [
+        "journal"
+      ],
+      "time": "2 min/day",
+      "pages": 20,
+      "profiles": [
+        "P7",
+        "P2",
+        "P3"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-PG-04",
+      "name": "Habit Reflection Tracker",
+      "collection": "PG",
+      "needs": [
+        "N10",
+        "N09"
+      ],
+      "formats": [
+        "tracker"
+      ],
+      "time": "1 min/day + 5 min/week",
+      "pages": 12,
+      "profiles": [
+        "P7"
+      ],
+      "music": null,
+      "gentle": false,
+      "claim_tier": 2,
+      "claim_label": "Research-supported technique (habit-formation principles)",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-PG-05",
+      "name": "Personal Growth Calendar (12 months)",
+      "collection": "PG",
+      "needs": [
+        "N12",
+        "N11",
+        "N08"
+      ],
+      "formats": [
+        "calendar"
+      ],
+      "time": "10 min/month + 3 min/week",
+      "pages": 26,
+      "profiles": [
+        "P6",
+        "P5",
+        "P7"
+      ],
+      "music": "MUS-02",
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-RS-01",
+      "name": "Nightly Reflection Journal",
+      "collection": "RS",
+      "needs": [
+        "N13",
+        "N02"
+      ],
+      "formats": [
+        "journal",
+        "bedtime"
+      ],
+      "time": "3–5 min",
+      "pages": 34,
+      "profiles": [
+        "P4",
+        "P1"
+      ],
+      "music": "MUS-07",
+      "gentle": true,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-RS-02",
+      "name": "Sleep Routine Planner",
+      "collection": "RS",
+      "needs": [
+        "N09",
+        "N13"
+      ],
+      "formats": [
+        "planner"
+      ],
+      "time": "15 min planning + 5 min/week",
+      "pages": 12,
+      "profiles": [
+        "P4",
+        "P7"
+      ],
+      "music": "MUS-07",
+      "gentle": false,
+      "claim_tier": 3,
+      "claim_label": "General wellbeing practice",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-RS-03",
+      "name": "Bedtime Brain Dump",
+      "collection": "RS",
+      "needs": [
+        "N02",
+        "N01",
+        "N13"
+      ],
+      "formats": [
+        "journal",
+        "bedtime"
+      ],
+      "time": "5 min",
+      "pages": 32,
+      "profiles": [
+        "P1",
+        "P4"
+      ],
+      "music": "MUS-07",
+      "gentle": false,
+      "claim_tier": 4,
+      "claim_label": "Emerging evidence (single studies); product untested",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-RS-04",
+      "name": "Rest and Recovery Tracker",
+      "collection": "RS",
+      "needs": [
+        "N13",
+        "N14",
+        "N04"
+      ],
+      "formats": [
+        "tracker",
+        "planner"
+      ],
+      "time": "10 min/week",
+      "pages": 12,
+      "profiles": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "music": "MUS-06",
+      "gentle": false,
+      "claim_tier": 2,
+      "claim_label": "Research-supported principle (recovery research); product untested",
+      "clinical_review": "No"
+    },
+    {
+      "id": "PRD-RS-05",
+      "name": "Digital Detox Planner",
+      "collection": "RS",
+      "needs": [
+        "N13",
+        "N02",
+        "N09"
+      ],
+      "formats": [
+        "planner"
+      ],
+      "time": "10 min + 5 min/week",
+      "pages": 12,
+      "profiles": [
+        "P4",
+        "P1",
+        "P7"
+      ],
+      "music": "MUS-03",
+      "gentle": false,
+      "claim_tier": 4,
+      "claim_label": "Emerging evidence; product untested",
+      "clinical_review": "No"
+    }
+  ],
+  "music": [
+    {
+      "id": "MUS-01",
+      "name": "Loosen the Loop",
+      "purpose": "Background for overthinking reflection: steady, unhurried instrumental to support focus.",
+      "tags": [
+        "piano",
+        "ambient",
+        "focus",
+        "slow",
+        "instrumental"
+      ],
+      "length": "15 min",
+      "guidance": "none"
+    },
+    {
+      "id": "MUS-02",
+      "name": "Quiet Desk",
+      "purpose": "Gentle, low-distraction music for journaling and reflection.",
+      "tags": [
+        "lofi",
+        "acoustic",
+        "piano",
+        "focus",
+        "medium",
+        "instrumental"
+      ],
+      "length": "20 min",
+      "guidance": "none"
+    },
+    {
+      "id": "MUS-03",
+      "name": "Five-Minute Reset",
+      "purpose": "Short soundscape with a soft start and finish, for mid-day resets.",
+      "tags": [
+        "ambient",
+        "nature",
+        "break",
+        "slow"
+      ],
+      "length": "5 min",
+      "guidance": "optional 3 spoken lines"
+    },
+    {
+      "id": "MUS-04",
+      "name": "Warm Light",
+      "purpose": "Soft, warm instrumental for self-compassion practice.",
+      "tags": [
+        "piano",
+        "acoustic",
+        "unwind",
+        "slow",
+        "soft",
+        "instrumental"
+      ],
+      "length": "10 min",
+      "guidance": "optional spoken intro"
+    },
+    {
+      "id": "MUS-05",
+      "name": "Steady Ground",
+      "purpose": "Guided 3-minute grounding audio matching the grounding cards.",
+      "tags": [
+        "spoken",
+        "spoken_light",
+        "break",
+        "ambient"
+      ],
+      "length": "3 min",
+      "guidance": "spoken"
+    },
+    {
+      "id": "MUS-06",
+      "name": "Evening Unwind",
+      "purpose": "Slow ambient track for the end-of-day transition and relaxation practice.",
+      "tags": [
+        "ambient",
+        "nature",
+        "unwind",
+        "slow",
+        "soft"
+      ],
+      "length": "12 min",
+      "guidance": "optional"
+    },
+    {
+      "id": "MUS-07",
+      "name": "Night Harbour",
+      "purpose": "Very slow, low-dynamic soundscape for winding down (not a sleep treatment).",
+      "tags": [
+        "ambient",
+        "nature",
+        "sleep",
+        "slow",
+        "soft",
+        "no_loops_ok"
+      ],
+      "length": "30 min with fade",
+      "guidance": "none"
+    },
+    {
+      "id": "MUS-08",
+      "name": "Easy Breath Guide",
+      "purpose": "Optional breath-paced chime track (gentle, hold-free, comfortable pace).",
+      "tags": [
+        "breath_paced",
+        "spoken_light",
+        "break",
+        "slow"
+      ],
+      "length": "4 min",
+      "guidance": "light spoken"
+    },
+    {
+      "id": "MUS-09",
+      "name": "Bright Steps",
+      "purpose": "Upbeat instrumental for movement breaks and habit routines.",
+      "tags": [
+        "upbeat",
+        "acoustic",
+        "break",
+        "medium",
+        "instrumental"
+      ],
+      "length": "8 min",
+      "guidance": "none"
+    }
+  ],
+  "free_resources": [
+    {
+      "id": "FREE-01",
+      "name": "One-Page Mind Unload",
+      "linked": "PRD-MC-01",
+      "needs": [
+        "N01"
+      ]
+    },
+    {
+      "id": "FREE-02",
+      "name": "Notice-and-Name Pocket Card",
+      "linked": "PRD-SR-03",
+      "needs": [
+        "N02",
+        "N03"
+      ]
+    },
+    {
+      "id": "FREE-03",
+      "name": "Load and Lift Scale (1 page)",
+      "linked": "PRD-SR-01",
+      "needs": [
+        "N03",
+        "N14"
+      ]
+    },
+    {
+      "id": "FREE-04",
+      "name": "Camera Facts Mini-Sheet",
+      "linked": "PRD-MC-03",
+      "needs": [
+        "N02",
+        "N06"
+      ]
+    },
+    {
+      "id": "FREE-05",
+      "name": "Feeling Words Starter Sheet",
+      "linked": "PRD-EA-03",
+      "needs": [
+        "N05"
+      ]
+    },
+    {
+      "id": "FREE-06",
+      "name": "Kind Pause Card",
+      "linked": "PRD-SC-01",
+      "needs": [
+        "N06",
+        "N04"
+      ]
+    },
+    {
+      "id": "FREE-07",
+      "name": "Evening Close-Down Sheet",
+      "linked": "PRD-RS-03",
+      "needs": [
+        "N13",
+        "N07"
+      ]
+    },
+    {
+      "id": "FREE-08",
+      "name": "Today's Values Step Card",
+      "linked": "PRD-PG-01",
+      "needs": [
+        "N08",
+        "N12",
+        "N10"
+      ]
+    },
+    {
+      "id": "FREE-09",
+      "name": "Kindness Menu Starter",
+      "linked": "PRD-SC-04",
+      "needs": [
+        "N04",
+        "N11"
+      ]
+    }
+  ]
+}

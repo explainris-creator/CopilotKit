@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/feel-good/recommendation.schema.json",
+  "title": "Feel-Good Recommendation Engine: configuration, request and response",
+  "description": "Non-diagnostic, preference-based product personalisation. Scores are product-match scores, never clinical scores.",
+  "version": "1.0.0",
+  "$defs": {
+    "tag": {
+      "type": "string",
+      "pattern": "^(N(0[1-9]|1[0-4]):[0-9]+(\\.[0-9]+)?|P[1-7]:[0-9]+|F:[a-z0-9_]+|T:(2|5|10|20)|M:[a-z0-9_]+|X:[a-z0-9_]+|S:(soft|strong))$"
+    },
+    "option": {
+      "type": "object",
+      "required": [
+        "label",
+        "tags"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tag"
+          }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "text",
+        "format",
+        "options",
+        "essential"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^Q-[A-K][0-9]{2}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K"
+          ]
+        },
+        "domain": {
+          "type": "string",
+          "pattern": "^D(0[1-9]|1[0-8])$"
+        },
+        "text": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "single",
+            "multi",
+            "multi2",
+            "multi3",
+            "text"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "essential": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "collection",
+        "needs",
+        "formats",
+        "time",
+        "profiles",
+        "pages"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^PRD-(MC|EA|SR|SC|PG|RS)-[0-9]{2}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "collection": {
+          "type": "string",
+          "enum": [
+            "MC",
+            "EA",
+            "SR",
+            "SC",
+            "PG",
+            "RS"
+          ]
+        },
+        "needs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^N(0[1-9]|1[0-4])$"
+          }
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^P[1-7]$"
+          }
+        },
+        "music": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gentle": {
+          "type": "boolean"
+        },
+        "claim_tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "claim_label": {
+          "type": "string"
+        },
+        "clinical_review": {
+          "type": "string",
+          "enum": [
+            "No",
+            "Recommended",
+            "Required"
+          ]
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "required": [
+        "needs",
+        "profiles",
+        "need_profile",
+        "weights",
+        "thresholds",
+        "questions",
+        "products",
+        "music",
+        "free_resources"
+      ],
+      "properties": {
+        "needs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "profiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "need_profile": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "weights": {
+          "type": "object",
+          "required": [
+            "need",
+            "format",
+            "time",
+            "profile",
+            "constraint"
+          ],
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "thresholds": {
+          "type": "object"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/product"
+          }
+        },
+        "music": {
+          "type": "array"
+        },
+        "free_resources": {
+          "type": "array"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "answers",
+        "consent"
+      ],
+      "properties": {
+        "answers": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^Q-[A-K][0-9]{2}$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "consent": {
+          "type": "object",
+          "required": [
+            "personalisation"
+          ],
+          "properties": {
+            "personalisation": {
+              "type": "boolean"
+            },
+            "store_answers": {
+              "type": "boolean"
+            },
+            "marketing": {
+              "type": "boolean"
+            }
+          }
+        },
+        "locale": {
+          "type": "string"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "required": [
+        "support_level",
+        "support_first",
+        "profiles",
+        "products",
+        "free_resource",
+        "music_experience",
+        "disclaimer"
+      ],
+      "properties": {
+        "support_level": {
+          "type": "string",
+          "enum": [
+            "none",
+            "soft",
+            "strong"
+          ]
+        },
+        "support_first": {
+          "type": "boolean"
+        },
+        "needs": {
+          "type": "object",
+          "description": "Internal only. Never display as scores to the user.",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "strength": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "products": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "product_id",
+              "name",
+              "explanation"
+            ],
+            "properties": {
+              "product_id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "match": {
+                "type": "number",
+                "description": "Internal ranking only."
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "free_resource": {
+          "type": "object",
+          "required": [
+            "id",
+            "name"
+          ]
+        },
+        "music_experience": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Null only if the user chose silence."
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disclaimer": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "properties": {
+    "config": {
+      "$ref": "#/$defs/config"
+    },
+    "request": {
+      "$ref": "#/$defs/request"
+    },
+    "response": {
+      "$ref": "#/$defs/response"
+    }
+  }
+}

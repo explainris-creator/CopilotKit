@@ -1,0 +1,9 @@
+# Copyrighted source material: never commit (public repository)
+source_books/*
+!source_books/SOURCE_VERIFICATION.md
+!source_books/README.md
+# Python caches
+__pycache__/
+*.pyc
+# Rendered PDFs: rebuild with tools/make_pdfs.py (*.pdf is stored via Git LFS in this repo)
+reports/pdf/
