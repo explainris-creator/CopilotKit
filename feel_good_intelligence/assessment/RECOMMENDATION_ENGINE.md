@@ -1,6 +1,6 @@
 # Recommendation Engine
 
-**Version:** 1.1 · **Status:** hand-written specification. The reference implementation is `tools/kb/engine.py`, the configuration export is `assessment/ENGINE_CONFIG.json`, the output contract is `assessment/RECOMMENDATION_SCHEMA.json`, and the generated mapping tables are in `assessment/RECOMMENDATION_MAPPINGS.md`. · **Last updated:** 2026-12-16
+**Version:** 1.2 · **Status:** hand-written specification. The reference implementation is `tools/kb/engine.py`, the configuration export is `assessment/ENGINE_CONFIG.json`, the output contract is `assessment/RECOMMENDATION_SCHEMA.json`, and the generated mapping tables are in `assessment/RECOMMENDATION_MAPPINGS.md`. · **Last updated:** 2026-12-17
 
 The engine turns a person's answers into **at most 3 products, 1 free resource and 1 music experience**, each with a plain-language reason, plus always-visible support information. It is a transparent, rule-based **preference matcher**. It is not a psychological model of the person, and it is not machine learning.
 
@@ -27,6 +27,17 @@ Each answer option in `tools/kb/questions.py` has the form `Label|tag,tag,…`.
 | `M:x` | Music preference, or `M:silence` | `M:piano` |
 | `X:x` | Constraint | `X:no_writing`, `X:low_energy`, `X:low_time`, `X:no_breathing`, `X:no_imagery`, `X:print_limited`, `X:sc_gentle` |
 | `S:x` | Support signal | `S:soft`, `S:strong` |
+| `W:x` | Wording style (pass-through, v1.2) | `W:practical`, `W:reflective`, `W:mix` |
+| `C:x` | Connection style (pass-through, v1.2) | `C:talk`, `C:together`, `C:anonymous`, `C:solo` |
+| `LG:x` | Language (pass-through, v1.2) | `LG:en`, `LG:hi`, `LG:en_hi`, `LG:other_indian` |
+| `L:x` | Life-event content module (pass-through, v1.2) | `L:new_parent`, `L:work_money`, `L:loss`, `L:retirement`, `L:body_health`, `L:moving` |
+
+**Pass-through tags** (`W`, `C`, `LG`, `L`) come from the optional category L, added in the gender extension (`source_books/gender_research/QUESTIONNAIRE_GAP_ANALYSIS.md`).
+- They are copied into `style_preferences` and `content_modules`, which shape wording variants, examples and optional inserts.
+- `W`, `C` and `LG` never change need scores or product picks, and the self-test enforces this.
+- Q-L03 and Q-L04 options can also carry ordinary light `N` weights, or `S:soft`. These describe circumstances, never gender.
+- No question asks about gender or sex, and nothing infers style or needs from gender.
+- Any tag kind not listed here is an integrity error, because the engine would silently ignore it.
 
 Free-text answers are never scored.
 
@@ -154,6 +165,8 @@ The output conforms to `RECOMMENDATION_SCHEMA.json` (`$defs.output`):
   "music_experience": {"id": "MUS-02", "name": "..."} ,
   "conflicts": ["..."],
   "constraints": ["..."],
+  "style_preferences": {"wording": ["practical"], "language": ["hi"]},
+  "content_modules": ["retirement"],
   "disclaimer": "..."
 }
 ```
@@ -173,6 +186,8 @@ function recommend(answers, questions, products, music, free):
                 F  → formats.add((qid, f));  T → times.add(n);  M → musics.add(m)
                 X  → cons.add(x)
                 S  → support ← "strong" if x == "strong" or support == "strong" else "soft"
+                W, C, LG → style[wording|connection|language].add(x)   # pass-through only
+                L  → modules.add(x)                                     # pass-through only
     mx ← need_maxima(questions actually answered)
     need[n] ← min(1, raw[n] / max(mx[n], NEED_FLOOR))  if mx[n] > 0 else 0
 
@@ -211,6 +226,12 @@ The self-test checks:
 - valid follow-up labels
 - 4 website regression cases (expected products included or excluded, support level, gentle-only under strong support, music rules)
 - 4 full-bank personas (printed for inspection)
+- gender-extension invariants:
+  - only known tag kinds
+  - no gendered wording in any question or option
+  - category L is Optional and outside the website set
+  - every combination of Q-L01/L02/L05 answers leaves needs, support level and product picks unchanged for every persona and case
+  - pass-through output is correct
 
 Results are written to `RECOMMENDATION_MAPPINGS.md` §F and `EXAMPLE_RECOMMENDATIONS.md`.
 

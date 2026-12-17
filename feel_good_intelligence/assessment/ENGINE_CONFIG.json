@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "needs": {
     "N01": "Mental clutter",
     "N02": "Repetitive thinking",
@@ -4481,6 +4481,203 @@
           "label": "No thanks",
           "tags": [
             "F:minimal_text"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-L01",
+      "category": "L",
+      "domain": "D18",
+      "text": "How would you like the words in your printables to sound?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Plain and practical",
+          "tags": [
+            "W:practical"
+          ]
+        },
+        {
+          "label": "Warm and reflective",
+          "tags": [
+            "W:reflective"
+          ]
+        },
+        {
+          "label": "A mix of both",
+          "tags": [
+            "W:mix"
+          ]
+        },
+        {
+          "label": "Not sure",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change. Never inferred from, or offered by, gender."
+    },
+    {
+      "id": "Q-L02",
+      "category": "L",
+      "domain": "D16",
+      "text": "When you want support from others, what usually suits you best?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Talking things through",
+          "tags": [
+            "C:talk"
+          ]
+        },
+        {
+          "label": "Doing something together",
+          "tags": [
+            "C:together"
+          ]
+        },
+        {
+          "label": "Reading or asking online, anonymously",
+          "tags": [
+            "C:anonymous"
+          ]
+        },
+        {
+          "label": "Keeping it to myself for now",
+          "tags": [
+            "C:solo"
+          ]
+        }
+      ],
+      "essential": false,
+      "limitations": "A preference, not a psychological characteristic; preferences change."
+    },
+    {
+      "id": "Q-L03",
+      "category": "L",
+      "domain": "D18",
+      "text": "Is any of these part of your life right now? (Choose any, or skip)",
+      "format": "multi",
+      "options": [
+        {
+          "label": "Becoming a parent or a new baby at home",
+          "tags": [
+            "L:new_parent",
+            "N13:1",
+            "N14:1"
+          ]
+        },
+        {
+          "label": "A change in work or money",
+          "tags": [
+            "L:work_money",
+            "N03:1"
+          ]
+        },
+        {
+          "label": "A relationship ending, or a loss",
+          "tags": [
+            "L:loss",
+            "N04:1",
+            "S:soft"
+          ]
+        },
+        {
+          "label": "Retiring or slowing down",
+          "tags": [
+            "L:retirement",
+            "N08:1"
+          ]
+        },
+        {
+          "label": "A change in my body or health (for example, midlife changes)",
+          "tags": [
+            "L:body_health",
+            "N13:1"
+          ]
+        },
+        {
+          "label": "Moving, or leaving home",
+          "tags": [
+            "L:moving",
+            "N03:1"
+          ]
+        },
+        {
+          "label": "None of these",
+          "tags": []
+        },
+        {
+          "label": "Prefer not to say",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition. Describes circumstances, not a person's reaction to them. Not a risk indicator."
+    },
+    {
+      "id": "Q-L04",
+      "category": "L",
+      "domain": "D03",
+      "text": "How much do you feel you have to be the provider, the carer, or 'the strong one' for others?",
+      "format": "single",
+      "options": [
+        {
+          "label": "Not really",
+          "tags": []
+        },
+        {
+          "label": "A little",
+          "tags": [
+            "N14:1"
+          ]
+        },
+        {
+          "label": "Quite a lot",
+          "tags": [
+            "N14:2"
+          ]
+        },
+        {
+          "label": "Prefer not to say",
+          "tags": []
+        }
+      ],
+      "essential": false,
+      "limitations": "Self-description at one moment in time; influenced by mood and context. Not a measure of any condition."
+    },
+    {
+      "id": "Q-L05",
+      "category": "L",
+      "domain": "D18",
+      "text": "Which language would you prefer for printables and audio?",
+      "format": "single",
+      "options": [
+        {
+          "label": "English",
+          "tags": [
+            "LG:en"
+          ]
+        },
+        {
+          "label": "Hindi",
+          "tags": [
+            "LG:hi"
+          ]
+        },
+        {
+          "label": "English with some Hindi words",
+          "tags": [
+            "LG:en_hi"
+          ]
+        },
+        {
+          "label": "Another Indian language",
+          "tags": [
+            "LG:other_indian"
           ]
         }
       ],

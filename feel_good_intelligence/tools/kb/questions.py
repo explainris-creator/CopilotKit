@@ -13,6 +13,14 @@ Option tag grammar ("Label|tag,tag"):
   M:x    -> music/audio preference (ambient, piano, nature, lofi, binaural_no, spoken, silence, upbeat)
   X:x    -> constraint (no_writing, low_energy, evenings_only, shared_space, screen_limit, print_limited)
   S:x    -> support signposting flag (soft = show support info; strong = show support info first)
+  W:x    -> wording style (practical, reflective, mix)           } pass-through: shape wording,
+  C:x    -> connection style (talk, together, anonymous, solo)   } examples and inserts only;
+  LG:x   -> language (en, hi, en_hi, other_indian)               } never change product picks
+  L:x    -> life-event content module (new_parent, work_money, loss, retirement, body_health, moving)
+
+Category L (gender extension, source_books/gender_research/QUESTIONNAIRE_GAP_ANALYSIS.md):
+optional, never Essential, and asks nothing about gender, sex or identity. Nothing in this
+bank may be used to infer a person's needs from their gender.
 """
 
 CATEGORIES = {
@@ -27,6 +35,7 @@ CATEGORIES = {
     "I": "Music and audio preferences",
     "J": "Personal goals",
     "K": "Product format preferences",
+    "L": "Context and style (optional)",
 }
 
 FREQ = ["Rarely", "Sometimes", "Often", "Most days"]
@@ -549,4 +558,37 @@ QUESTIONS = [
       "Transparency and education.", "Design (education balance)",
       "single", ["Yes|F:educational", "Just a line or two|", "No thanks|F:minimal_text"],
       "Explanation inserts", "Optional", LIM_PREF),
+
+    # ===================== L. Context and style (optional; gender extension) =====================
+    # Evidence: GENDER_MENTAL_HEALTH_KNOWLEDGE.md C1, C3, C4, G2 (style); A5, A7, D3, E1, F2, F4, F7 (life events);
+    # B2, B5 (role expectations); D4, I4 (language). Style answers are pass-through and never change picks.
+    Q("Q-L01", "D18", "How would you like the words in your printables to sound?",
+      "Wording style preference, chosen by the person rather than inferred.", "Gender extension C4 (framing) and C1 (norms vary by person)",
+      "single", ["Plain and practical|W:practical", "Warm and reflective|W:reflective", "A mix of both|W:mix", "Not sure|"],
+      "Wording variant of the same product", "Optional", LIM_PREF + " Never inferred from, or offered by, gender."),
+    Q("Q-L02", "D16", "When you want support from others, what usually suits you best?",
+      "Connection style preference for connection prompts and the support page.", "Gender extension C3, G2; CON-SO-01",
+      "single", ["Talking things through|C:talk", "Doing something together|C:together", "Reading or asking online, anonymously|C:anonymous", "Keeping it to myself for now|C:solo"],
+      "Connection-prompt options and support-page ordering", "Optional", LIM_PREF),
+    Q("Q-L03", "D18", "Is any of these part of your life right now? (Choose any, or skip)",
+      "Life-event context so examples and optional inserts fit; complements Q-F08 (size of change) with its type.",
+      "Gender extension A5, A7, D3, E1, F2, F4, F7; WHOSD14 proportionate universalism",
+      "multi", ["Becoming a parent or a new baby at home|L:new_parent,N13:1,N14:1",
+                "A change in work or money|L:work_money,N03:1",
+                "A relationship ending, or a loss|L:loss,N04:1,S:soft",
+                "Retiring or slowing down|L:retirement,N08:1",
+                "A change in my body or health (for example, midlife changes)|L:body_health,N13:1",
+                "Moving, or leaving home|L:moving,N03:1",
+                "None of these|", "Prefer not to say|"],
+      "Optional life-event inserts and examples", "Optional",
+      LIM_SELF + " Describes circumstances, not a person's reaction to them. Not a risk indicator."),
+    Q("Q-L04", "D03", "How much do you feel you have to be the provider, the carer, or 'the strong one' for others?",
+      "Role-expectation load, worded for anyone; adds a light weight to balancing responsibilities.",
+      "Gender extension B2 (role strain), B5, E1",
+      "single", ["Not really|", "A little|N14:1", "Quite a lot|N14:2", "Prefer not to say|"],
+      "Balancing-responsibilities and boundaries products", "Optional", LIM_SELF),
+    Q("Q-L05", "D18", "Which language would you prefer for printables and audio?",
+      "Language preference for Indian users.", "Gender extension D4, I4 (idioms and vocabulary)",
+      "single", ["English|LG:en", "Hindi|LG:hi", "English with some Hindi words|LG:en_hi", "Another Indian language|LG:other_indian"],
+      "Language edition where available", "Optional", LIM_PREF),
 ]

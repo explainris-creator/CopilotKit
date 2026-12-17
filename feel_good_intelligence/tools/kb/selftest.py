@@ -1,5 +1,5 @@
 """Integrity checks and example personas for the knowledge base data."""
-import sys, json, collections
+import sys, json, collections, itertools, re
 from kb.concepts import CONCEPTS, DOMAINS
 from kb.exercises import EXERCISES
 from kb.questions import QUESTIONS, CATEGORIES
@@ -50,6 +50,44 @@ def check():
         errs += [f"case {name}: unexpected {x}" for x in exp.get("must_exclude", []) if x in ids]
         if exp.get("gentle_only") and not set(ids) <= GENTLE_PRODUCTS: errs.append(f"case {name}: non-gentle product")
         if "music" in exp and r["music_experience"] != exp["music"]: errs.append(f"case {name}: music {r['music_experience']}")
+    errs += gender_extension_checks(qi)
+    return errs
+
+
+GENDER_WORDS = re.compile(r"\b(gender|sex|male|female|man|men|woman|women|boy|girl|masculin\w*|feminin\w*|husband|wife)\b", re.I)
+TAG_KINDS = {"F", "T", "M", "X", "S", "W", "C", "LG", "L"}
+STYLE_QS = ("Q-L01", "Q-L02", "Q-L05")
+
+
+def gender_extension_checks(qi):
+    """Gender-extension invariants (source_books/gender_research/QUESTIONNAIRE_GAP_ANALYSIS.md)."""
+    errs = []
+    for q in QUESTIONS:
+        for o in q["options"]:
+            for t in parse_tags(o)[1]:
+                k = t.partition(":")[0]
+                if not (k in TAG_KINDS or (k[:1] in "NP" and k[1:].isdigit())):
+                    errs.append(f"{q['id']}: unknown tag kind {k!r} (the engine would ignore it)")
+        # No question may ask about, or segment by, gender or sex.
+        blob = " ".join([q["text"]] + [parse_tags(o)[0] for o in q["options"]])
+        if GENDER_WORDS.search(blob):
+            errs.append(f"{q['id']}: gendered wording in question or options")
+    errs += [f"{q['id']}: category L must be Optional" for q in QUESTIONS if q["cat"] == "L" and q["essential"] != "Optional"]
+    errs += [f"website: {x} is category L (must stay optional)" for x in website.FINAL_SET if x.startswith("Q-L")]
+    # Style answers are pass-through: they must never change needs or product picks.
+    for name, ans in list(PERSONAS.items()) + [(n, a) for n, (a, _) in website.CASES.items()]:
+        base = recommend(ans, QUESTIONS, PRODUCTS, MUSIC, FREE)
+        for combo in itertools.product(*[[parse_tags(o)[0] for o in qi[x]["options"]] for x in STYLE_QS]):
+            alt = dict(ans, **{x: [lab] for x, lab in zip(STYLE_QS, combo)})
+            r = recommend(alt, QUESTIONS, PRODUCTS, MUSIC, FREE)
+            if ([p["product_id"] for p in r["products"]] != [p["product_id"] for p in base["products"]]
+                    or r["needs"] != base["needs"] or r["support_level"] != base["support_level"]):
+                errs.append(f"style invariance broken: {name} with {combo}")
+                break
+    r = recommend({"Q-L01": ["Plain and practical"], "Q-L03": ["Retiring or slowing down"], "Q-L05": ["Hindi"]},
+                  QUESTIONS, PRODUCTS, MUSIC, FREE)
+    if r["style_preferences"] != {"wording": ["practical"], "language": ["hi"]} or r["content_modules"] != ["retirement"]:
+        errs.append(f"style/module pass-through wrong: {r['style_preferences']} {r['content_modules']}")
     return errs
 
 PERSONAS = {

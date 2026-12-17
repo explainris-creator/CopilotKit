@@ -80,6 +80,8 @@ def main():
                 problems.append(f"{f}: unknown IDs {bad}")
     # originality scan: shared 8-word sequences between brand outputs and source text
     src_files = glob.glob(os.path.join(ROOT, "source_books/_plain/*.clean.txt"))
+    # Gender extension: downloaded source text (git-ignored) is scanned too.
+    src_files += glob.glob(os.path.join(ROOT, "source_books/gender_research/_sources/txt/*.txt"))
     if not src_files:
         notes.append("originality scan skipped (source text not present)")
     else:
@@ -89,7 +91,7 @@ def main():
             w = words(open(s, errors="ignore").read())
             src.update(" ".join(w[i:i + N]) for i in range(len(w) - N + 1))
         outs = [f for f in glob.glob(os.path.join(ROOT, "**/*.md"), recursive=True)
-                if "source_books" not in f and "_processing" not in f]
+                if ("source_books" not in f or "gender_research" in f) and "_processing" not in f and "_sources" not in f]
         hits = {}
         for f in outs:
             w = words(open(f).read())

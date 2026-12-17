@@ -119,6 +119,9 @@ def recommend(answers, questions, products, music, free):
     raw = defaultdict(float)
     direct_prof = defaultdict(float)
     formats, times, musics, cons, support = [], [], [], set(), "none"
+    # Style and content-module choices (gender extension, category L). Pass-through only:
+    # they never change need scores or product picks; they shape wording, examples and inserts.
+    style, modules = defaultdict(list), []
     reasons = defaultdict(list)          # need -> [question text snippets]
     for qid, chosen in answers.items():
         q = qindex[qid]
@@ -144,6 +147,10 @@ def recommend(answers, questions, products, music, free):
                     cons.add(v)
                 elif k == "S":
                     support = "strong" if v == "strong" or support == "strong" else "soft"
+                elif k in ("W", "C", "LG"):
+                    style[{"W": "wording", "C": "connection", "LG": "language"}[k]].append(v)
+                elif k == "L":
+                    modules.append(v)
     mx = need_maxima([qindex[q] for q in answers])   # normalise over the questions actually asked
     # Denominator floor: one light signal (weight 1) should not count as a full-strength need
     # just because few asked questions touch that need.
@@ -263,6 +270,8 @@ def recommend(answers, questions, products, music, free):
         music_experience=(dict(id=music_pick["id"], name=music_pick["name"]) if music_pick else None),
         conflicts=conflicts,
         constraints=sorted(cons),
+        style_preferences={k: sorted(set(v)) for k, v in style.items()},
+        content_modules=sorted(set(modules)),
         disclaimer=("These suggestions are based on the preferences you shared. They are not a "
                     "psychological assessment or diagnosis."),
     )

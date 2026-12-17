@@ -2,6 +2,9 @@
 source_books/*
 !source_books/SOURCE_VERIFICATION.md
 !source_books/README.md
+# Gender research outputs are original analysis; downloaded source files stay ignored
+!source_books/gender_research/
+source_books/gender_research/_sources/
 # Python caches
 __pycache__/
 *.pyc

@@ -35,6 +35,7 @@ This folder is a reusable psychological knowledge base for an everyday-wellbeing
 | `website.py` | The 12-question live set and its regression cases |
 | `domains.py` | Domain and need text |
 | `quality.py` | Scorecard |
+| `gender.py` | Gender comparison matrix (renders `source_books/gender_research/GENDER_COMPARISON_MATRIX.xlsx`) |
 
 ## Mode A: research (new or updated source material)
 
@@ -65,7 +66,7 @@ Follow `knowledge_base/PRINTABLE_GENERATION_GUIDELINES.md` §1–§11. Its worke
 3. Select exercises.
 4. Structure the pages.
 5. Write original prompts.
-6. Run the originality check (§6 rules R1–R11).
+6. Run the originality check (§6 rules R1–R14, including the gender rules R12–R14 and §7.1).
 7. Add safety content.
 8. Score with the 9-criterion scorecard (§8).
 9. Recommend a bundle.
@@ -80,7 +81,31 @@ Done means: the blueprint and scorecard row are in `tools/kb/products.py` and `q
 - **Non-diagnostic.** Questions and outputs describe preferences and interests. Never use clinical instruments (PHQ-9, GAD-7 and similar), diagnostic criteria, risk scores or disorder labels.
 - **Claims.** Claims stay within the tier allowed by Review §3: "inspired by research-supported approaches", "for everyday wellbeing". No product treats, cures or is clinically proven to help any condition.
 - **Safety.** Every product keeps its scope line, stop rules and support page. Support signposting is always visible on the website. Products that adapt therapy techniques are flagged for clinical psychologist review.
-- **Privacy and publishing.** `source_books/` contents, `_extracted/` and `_plain/` are git-ignored. They hold copyrighted text and stay out of any commit. Treat assessment answers as sensitive data (Review §8).
+- **Privacy and publishing.** `source_books/` contents, `_extracted/` and `_plain/` are git-ignored, except the hand-written files in `source_books/gender_research/` (its `_sources/` stays ignored). They hold copyrighted text and stay out of any commit. Treat assessment answers as sensitive data (Review §8).
+
+## Gender and mental wellbeing extension
+
+Location: `source_books/gender_research/`. The hand-written files there are tracked. `_sources/`, which holds the downloaded papers and extracted text, is git-ignored and is never committed.
+
+- **Read first:**
+  - `GENDER_MENTAL_HEALTH_KNOWLEDGE.md`: findings A–J and conclusions K
+  - `SOURCE_VERIFICATION.md`: read status and licences
+  - `PRODUCT_ADAPTATION_RECOMMENDATIONS.md`: verdicts for all 30 products
+- **Sources** use separate codes:
+  - APA18, HEN70, MS15, HOW25, WHOSD14, WHOGEN, NMHS16
+  - BURNS25 and BHAT19, which are **abstract only**: cite them for direction, never weight them like full papers
+  - Keep this attribution separate from the core sources.
+- **Knowledge:** domain D19 holds concepts CON-GN-01 to CON-GN-10. Question category L (Q-L01 to Q-L05) is optional and stays out of the website set.
+- **Rules:**
+  - Distinguish sex from gender, and avoid binary assumptions.
+  - Never infer a person's needs or style from their gender, and never ask for gender in order to personalise.
+  - Keep prevalence, help-seeking and expression apart.
+  - Do not generalise Western findings to Indian users without saying so.
+  - Build no "For Men" / "For Women" editions without outcome evidence; there is none at present.
+  - Never use screening scales for segmentation.
+  - Research decides the personalisation strategy, never the reverse.
+- **Engine:** `W:`, `C:` and `LG:` tags are pass-through only. The self-test proves they never change picks. `L:` selects life-event inserts.
+- **Changes:** log them in `knowledge_base/KNOWLEDGE_CHANGELOG.md`, and add a line to `source_books/gender_research/UPDATED_KNOWLEDGE_CHANGELOG.md`.
 
 ## When context runs short
 

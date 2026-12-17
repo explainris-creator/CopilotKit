@@ -1,6 +1,6 @@
 # Feel-Good Psychological Intelligence & Product Development System
 
-A persistent knowledge base that turns four wellbeing and self-help sources into original, non-diagnostic printables, a website question bank, a rule-based recommendation engine and music pairings. Three supplementary CCI collections were also used. Version 1.0.0, 2026-12-16.
+A persistent knowledge base that turns four wellbeing and self-help sources into original, non-diagnostic printables, a website question bank, a rule-based recommendation engine and music pairings. Three supplementary CCI collections were also used. Version 1.1.0, 2026-12-17 (adds the gender and mental wellbeing extension in `source_books/gender_research/`).
 
 > Scope: everyday wellbeing, self-reflection and self-care. It is not therapy, diagnosis or treatment. See `research/SCIENTIFIC_AND_ETHICAL_REVIEW.md`.
 
@@ -12,9 +12,12 @@ feel_good_intelligence/
   README.md                     this file: how to maintain the knowledge base
   PROGRESS.md                   resume checklist
   source_books/                 source PDFs and extracted text (git-ignored); SOURCE_VERIFICATION.md
+    gender_research/            [hand] gender & mental wellbeing extension (v1.1.0): knowledge A–J, matrix [generated xlsx],
+                                men's help-seeking, women's wellbeing, Indian evidence, product verdicts, questionnaire gaps;
+                                _notes/ tracked; _sources/ git-ignored
   knowledge_base/
-    MASTER_PSYCHOLOGICAL_KNOWLEDGE.md   [generated] 18 domains
-    CONCEPT_LIBRARY.md                  [generated] 87 concepts
+    MASTER_PSYCHOLOGICAL_KNOWLEDGE.md   [generated] 19 domains (D19 = gender extension)
+    CONCEPT_LIBRARY.md                  [generated] 97 concepts
     EXERCISE_LIBRARY.md                 [generated] 63 original exercises
     SOURCE_TRACEABILITY.md              [generated] concept → source, plus what was NOT used
     PRINTABLE_GENERATION_GUIDELINES.md  [hand] how to make a product; scorecard; claim tiers
@@ -26,7 +29,7 @@ feel_good_intelligence/
     SCIENTIFIC_AND_ETHICAL_REVIEW.md    [hand] rules that override everything else
     _processing/                        reading notes, processing log, the brief
   assessment/
-    ORIGINAL_QUESTION_BANK.xlsx         [generated] 120 questions
+    ORIGINAL_QUESTION_BANK.xlsx         [generated] 125 questions (A–K plus optional L)
     RECOMMENDATION_SCHEMA.json          [generated] JSON Schema (question, product, config, output)
     ENGINE_CONFIG.json                  [generated] weights, thresholds, questions, products
     RECOMMENDATION_MAPPINGS.md          [generated] mapping tables and regression outputs

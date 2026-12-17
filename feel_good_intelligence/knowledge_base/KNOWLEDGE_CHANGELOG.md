@@ -119,6 +119,98 @@ Data IDs are permanent. A removed item is marked `DEPRECATED` in its data entry 
   - privacy and DPIA
   - support-number verification
 
+## [1.1.0] 2026-12-17: Gender and mental wellbeing research extension
+
+### SOURCE: nine gender sources verified and read
+- Type: SOURCE · Mode: A
+- **What changed:** a new directory, `source_books/gender_research/`. Existing research was not overwritten.
+- **Verification and notes:** `SOURCE_VERIFICATION.md`, with own-words notes in `_notes/NOTES_<CODE>.md`.
+- **Separate source codes:** APA18, HEN70, BURNS25, MS15, BHAT19, HOW25, WHOSD14, WHOGEN, NMHS16.
+- **Read status:**
+  - APA18 pp. 1–25 (pp. 26–36 are references)
+  - HEN70 main text and annexes as listed in its notes
+  - MS15 full text
+  - HOW25 pp. 1–31 (author/repository version; pregnancy and postpartum excluded by the paper's design)
+  - WHOSD14 pp. 2–43
+  - WHOGEN both pages in full
+  - NMHS16 summary pp. 13–37 read and pp. 38–59 skimmed; Report 2 read selectively; Report 1 and the state reports not obtained
+  - **BURNS25 and BHAT19: abstract only.** No free full text was found and no paywall was bypassed. Both are used for direction only.
+- **Downloads:** the downloaded files and extracted text sit in `source_books/gender_research/_sources/`, which is git-ignored. They are not committed.
+- **Evidence status:** per finding, using strength labels S/M/L/A (`GENDER_MENTAL_HEALTH_KNOWLEDGE.md` §0). Mapping to Review §3: S and M findings are tier-2/3 evidence about populations. **Every product implication is a tier 4–5 hypothesis.**
+
+### ADD: gender research outputs (hand-written unless marked generated)
+- Type: ADD · Mode: A
+- Files in `source_books/gender_research/`:
+  - `GENDER_MENTAL_HEALTH_KNOWLEDGE.md`: sections A–J, with source, population, strength, limitations and relevance for every finding; K, conclusions
+  - `GENDER_COMPARISON_MATRIX.xlsx`: generated from the new `tools/kb/gender.py`; 20 domains in the 11 specified columns
+  - `MEN_HELP_SEEKING_RESEARCH.md`
+  - `WOMEN_MENTAL_WELLBEING_RESEARCH.md`
+  - `INDIAN_GENDER_MENTAL_HEALTH_EVIDENCE.md`
+  - `PRODUCT_ADAPTATION_RECOMMENDATIONS.md`
+  - `QUESTIONNAIRE_GAP_ANALYSIS.md`
+  - `UPDATED_KNOWLEDGE_CHANGELOG.md`
+- **Headline:**
+  - The core of the knowledge base is universal: no evidence was found that its mechanisms or effective approaches differ by gender.
+  - No source shows that gender-specific self-help improves outcomes.
+  - All 30 products are judged **universal**. No separate men's or women's edition is justified.
+  - Differences in exposure, expression and engagement are handled by user-chosen styles and optional circumstance modules, never by inference from gender.
+
+### ADD: domain D19 and concepts CON-GN-01 to CON-GN-10
+- Type: ADD · Mode: A
+- **Data:** `tools/kb/concepts.py` holds the domain "Gender, context and inclusive design" and its concepts. `tools/kb/domains.py` holds the D19 text.
+- **Concepts:** sex vs gender; prevalence vs help-seeking vs expression; norms rather than sex; body and behaviour cues; circumstances rather than deficits; proportionate universalism; life transitions; role strain; connection routes; inclusive by default.
+- **Confidence:** 3 High, 6 Moderate, 1 Emerging.
+- **Attribution:** gender source codes only, kept separate from the core sources.
+- **Previous values:** 18 domains, 87 concepts (32 High, 52 Moderate, 3 Emerging). **Now:** 19 domains, 97 concepts (35 High, 58 Moderate, 4 Emerging).
+
+### ADD: question category L, "Context and style (optional)"
+- Type: ADD · Mode: B
+- **New questions:** Q-L01 wording style, Q-L02 connection style, Q-L03 life events, Q-L04 role expectations, Q-L05 language. All are Optional.
+- **Previous value:** 120 questions (A–K). **Now:** 125.
+- **Unchanged:** Essential stays at 37, and the website set (`FINAL_SET`) is unchanged.
+- **Deliberately not added:** no gender question, no violence screening, no cycle or alcohol question (`QUESTIONNAIRE_GAP_ANALYSIS.md` §4).
+
+### REVISE: engine v1.2 (pass-through style and modules)
+- Type: REVISE · Mode: Maintenance
+- **Engine:** `engine.recommend()` collects the new tags `W:`, `C:`, `LG:` and `L:` into two new output fields, `style_preferences` and `content_modules`. Need scoring and product scoring are unchanged.
+- **Schema:** the request ID pattern changes from `^Q-[A-K][0-9]{2}$` to `^Q-[A-L][0-9]{2}$`, and the response schema documents the new fields.
+- **Docs:** `assessment/RECOMMENDATION_ENGINE.md` moves from v1.1 to v1.2 (tags, output contract, pseudocode, testing).
+- **Previous outputs:** all website cases and personas give the same products and support levels as before. This is enforced by the self-test.
+
+### ADD: self-test invariants
+- Type: ADD · Mode: Maintenance
+- `selftest.gender_extension_checks` checks that:
+  - only known tag kinds are used (previously, unknown kinds were silently ignored)
+  - no question or option anywhere uses gendered wording
+  - category L is Optional and outside the website set
+  - all 64 Q-L01 × L02 × L05 answer combinations leave needs, support level and picks unchanged, for every persona and case
+  - pass-through output is correct
+- A mutation test confirmed that each check fails when its rule is broken.
+
+### REVISE: PRD-SC-05 Personal Boundaries Reflection
+- Type: REVISE · Mode: B
+- **Page 11:**
+  - Previous: "p11 Review".
+  - Now: "p11 Review, plus 'When a boundary isn't safe or possible right now' (self-care options and signposting only; no disclosure prompts)".
+- **Limits:** a sentence on family and joint-family contexts was appended. The workbook never advises confronting or complying with family.
+- **Concepts:** CON-GN-05 and CON-GN-08 added.
+- **Why:** findings E3, I3 and H5.
+- **Unchanged:** page count (12) and scorecard row.
+
+### REVISE: generation guidelines and build
+- Type: REVISE · Mode: Maintenance
+- **`PRINTABLE_GENERATION_GUIDELINES.md`:** v1.0 → v1.1. New rejection rules R12–R14 (gender stereotyping and inference; blaming circumstances; prevalence fear copy and Western-to-India generalisation), §7.1 Gender sensitivity, and "For Men / For Women" editions added to the not-allowed variants.
+- **`tools/build.py`:** version 1.0.0 → 1.1.0. The nine gender codes are added to `source_doc` and `SOURCE_NAMES` (marked "[Gender ext.]") and to the traceability order. Also added: a licence note, a gender-extension bullet in the master knowledge file, and the `build_gender_matrix()` step. The question-bank tag key now lists W/C/LG/L.
+- **`tools/audit.py`:** the originality scan now also reads `gender_research/_sources/txt` and scans the hand-written gender documents.
+  - Before the fix there were 9 prose 8-word overlaps, in the notes and the synthesis documents. They were rewritten in my own words.
+  - The remaining overlaps are bibliographic only: titles, author lists, institution and licence names.
+- **`CLAUDE.md`:** new gender-extension section, privacy line clarified, and the R1–R14 reference updated.
+- **`.gitignore`:** `source_books/gender_research/` is tracked, except `_sources/`.
+- **Checks:** rebuilt yes · self-test pass · audit `PROBLEMS: none`.
+
+### Open items added by this extension
+See O10–O17 below.
+
 ---
 
 ## Open items (carry forward; close each with a new entry)
@@ -134,3 +226,11 @@ Data IDs are permanent. A removed item is marked `DEPRECATED` in its data entry 
 | O7 | Usability tests and beta validation of profiles (CUSTOMER_SEGMENTATION §5) | Research | 2026-12-16 |
 | O8 | Re-score readability after visual design, for all 30 products | Design | 2026-12-16 |
 | O9 | Request WHO permission if any WHO material is to be adapted commercially | Legal | 2026-12-16 |
+| O10 | Obtain full text of BURNS25 and BHAT19 (legitimate access only); re-weight findings C1, D4, B5, I3 | Research | 2026-12-17 |
+| O11 | Obtain NMHS Report 1 and the state reports; look for treatment-gap and suicidality sex splits and third-gender figures | Research | 2026-12-17 |
+| O12 | Find Indian evidence on men's gender norms and help-seeking, and on gender-diverse Indians' mental health (evidence gap I6) | Research | 2026-12-17 |
+| O13 | Obtain the publisher version of HOW25 and a dedicated perinatal source before building any perinatal content | Research | 2026-12-17 |
+| O14 | Verify helpline numbers (Tele-MANAS 14416, Women Helpline 181, emergency 112, alcohol and LGBTQIA+-affirming services) before publication | Legal/Safety | 2026-12-17 |
+| O15 | Write and clinically review the life-event inserts (new parent, loss/separation, body/health) and the SC-05 revision | Clinical | 2026-12-17 |
+| O16 | User-test the category L wording; produce Hindi editions if Q-L05 demand warrants | Research/Product | 2026-12-17 |
+| O17 | If any gender-targeted marketing is tried, run it as a labelled, evaluated experiment on the same universal product | Marketing | 2026-12-17 |

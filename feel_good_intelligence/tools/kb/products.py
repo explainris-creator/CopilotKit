@@ -587,7 +587,7 @@ PRODUCTS = [
       "Adults who over-give, find it hard to say no or feel stretched by others' needs",
       ["N14", "N06"], "Over-commitment and resentment from difficulty setting limits.",
       "Compensatory behaviours (CBT); self-compassion as care and courage; values.",
-      ["CON-SE-03", "CON-SC-06", "CON-VM-01", "CON-CP-04"],
+      ["CON-SE-03", "CON-SC-06", "CON-VM-01", "CON-CP-04", "CON-GN-05", "CON-GN-08"],
       "Help the user recognise where boundaries would help and practise a respectful limit.",
       "I can identify where I need a boundary and express it kindly.",
       12,
@@ -598,7 +598,7 @@ PRODUCTS = [
        "p5 Boundary phrases I'd feel comfortable using (written by the user, with brand-original examples)",
        "p6 Soften the Rule ('I must always help')",
        "p7–10 Practice logs",
-       "p11 Review",
+       "p11 Review, plus 'When a boundary isn't safe or possible right now' (self-care options and signposting only; no disclosure prompts)",
        "p12 Support page, including specialist services for controlling or abusive relationships"],
       ["EX-PG-03", "EX-TE-11", "EX-VC-01"],
       ["Where did I say yes last week when I meant no?",
@@ -610,7 +610,9 @@ PRODUCTS = [
       "Clear sections; phrase bank; respectful tone.",
       "Feeling more in control of one's time and energy.",
       STD_SAFETY + " In relationships involving control, threats or violence, setting boundaries can be unsafe. Contact a specialist domestic abuse service.",
-      "Boundaries depend on cultural and workplace contexts; the workbook doesn't offer legal or HR advice.",
+      "Boundaries depend on cultural, family and workplace contexts; the workbook doesn't offer legal or HR advice. "
+      "It never advises confronting, or complying with, family members (gender extension I3, E3); in joint-family or "
+      "in-law settings some limits are not in the user's control, and the workbook says so rather than implying failure (H5).",
       ["PRD-SC-01", "PRD-SR-01", "FREE-06"],
       ["P3", "P2"], ["worksheet", "journal"], "10 min", "General wellbeing practice", "Recommended", None,
       "Workplace edition"),

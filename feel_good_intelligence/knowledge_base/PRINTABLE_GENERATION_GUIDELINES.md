@@ -1,6 +1,6 @@
 # Printable Generation Guidelines
 
-**Version:** 1.0 · **Status:** hand-written standard (Part 8) · **Last updated:** 2026-12-16
+**Version:** 1.1 · **Status:** hand-written standard (Part 8) · **Last updated:** 2026-12-17 (gender extension: §6 R12–R14, §7.1)
 **Use with:**
 - `MASTER_PSYCHOLOGICAL_KNOWLEDGE.md` (domains)
 - `CONCEPT_LIBRARY.md` (CON-…)
@@ -127,6 +127,9 @@ A page, exercise or prompt is **rejected** and must be rewritten if any of these
 | R9 | It lacks the mandatory safety elements: scope line, stop rule, support page |
 | R10 | It has no alternative for a demanding element (heavy writing, imagery, breathing, movement) |
 | R11 | It contains a high-risk example (eating, self-harm, substances, abuse) used as illustration |
+| R12 | It assumes or infers a person's experience, needs or preferences from their gender, or uses gender stereotypes in copy, examples or imagery (e.g. "real men", "women overthink", "hormone moods") |
+| R13 | It frames circumstances (violence, care load, poverty, family pressure) as the user's fault or as fixable by self-improvement alone, or advises confronting or complying with family members |
+| R14 | It uses gendered prevalence or help-seeking statistics as marketing or fear copy, or presents Western findings as true of Indian users |
 
 **Originality check procedure.** Before finalising, compare the product's prompts and structure against the relevant source sections listed in `SOURCE_TRACEABILITY.md`. Record "checked against: …" in the changelog entry. If in doubt, rewrite.
 
@@ -146,6 +149,44 @@ Variants change **examples, length, format or context, not the psychological con
 - variants for diagnoses ("ADHD edition", "anxiety edition")
 - variants for crisis groups
 - variants that add exercises from outside the source product without re-scoring it
+- **"For Men" / "For Women" editions** (gender extension: no outcome evidence supports them; see §7.1)
+
+### 7.1 Gender sensitivity (gender extension, 2026-12-17)
+
+Evidence: `source_books/gender_research/` (`GENDER_MENTAL_HEALTH_KNOWLEDGE.md`, `PRODUCT_ADAPTATION_RECOMMENDATIONS.md`). Concepts CON-GN-01 to CON-GN-10 (domain D19).
+
+1. **Universal content.** The psychological content of a product is never rewritten by gender. The sources found no evidence that the mechanisms of emotional awareness, stress buffering, self-compassion, values, rest, habits or connection differ by gender (finding G1, conclusion K1).
+2. **User-chosen styles, never inferred.**
+   - Wording style: plain and practical, warm and reflective, or a mix (Q-L01).
+   - Connection route: talk, do something together, anonymous, or solo (Q-L02).
+   - Language (Q-L05).
+   - These change wording and examples only.
+3. **Circumstance and life-event inserts**, available to anyone:
+   - new parent (any parent)
+   - work or money change
+   - relationship ending or loss
+   - retirement
+   - body or health change (including midlife)
+   - moving
+   - carer
+   Perinatal and bereavement inserts require clinical review.
+4. **Check-ins** list body and behaviour words ("short-fused", "can't switch off", "heavy body") next to feeling words (CON-GN-04).
+5. **Sex-linked content** (menstruation, pregnancy, menopause) is offered to anyone with that experience. It is worded without assuming gender identity, and makes no "hormone mood" claims (F1).
+6. **Examples and imagery** are diverse by default (CON-GN-10):
+   - people of every gender, including gender-diverse people
+   - carers of any gender
+   - single, widowed and separated people
+   - joint and nuclear families, and Indian contexts
+   - no assumption about a partner's sex, family structure or religion
+7. **Safety additions on every support page**, for everyone and never targeted:
+   - alcohol support
+   - domestic-violence and women's helplines (India: Women Helpline 181)
+   - emergency 112
+   - Tele-MANAS 14416
+   All numbers must be verified before publication. Never prompt disclosure of violence. Never suggest "talking it through" with a partner or family member who may be unsafe.
+8. **Coping lists** never include drinking or a "reward drink". Activities do not assume money, mobility or private space.
+9. **Claims.** Never state or imply that a product works better for one gender. Any gender-targeted *marketing* is a labelled, evaluated engagement experiment that uses the same universal product.
+10. **India.** Position products as everyday wellbeing that sits alongside faith, family and professional support. Do not import the Western "men don't seek help" narrative: Indian data show large treatment gaps for everyone.
 
 ## 8. Quality scorecard
 

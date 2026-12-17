@@ -7,5 +7,6 @@
 - [x] Stage 6: catalogue, 30 blueprints, 10 templates, guidelines, scorecard (30/30 pass)
 - [x] Stage 7: internal scientific and ethical review (external reviews pending; see changelog O4)
 - [x] Stage 8: `tools/audit.py` clean; reports and PDFs in `reports/`
+- [x] Stage 9: gender extension (v1.1.0). Sources verified and read in `source_books/gender_research/`, with the limits recorded (BURNS25 and BHAT19 abstract only). Outputs 1–8 written; D19 and CON-GN-01 to 10 added; category L (125 questions); engine v1.2 pass-through; self-test invariants; SC-05 revised; guidelines R12–R14 and §7.1; audit clean.
 
-Next work: changelog "Open items" O1–O9.
+Next work: changelog "Open items" O1–O17.

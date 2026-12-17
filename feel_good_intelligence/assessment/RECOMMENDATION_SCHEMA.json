@@ -3,7 +3,7 @@
   "$id": "https://example.invalid/feel-good/recommendation.schema.json",
   "title": "Feel-Good Recommendation Engine: configuration, request and response",
   "description": "Non-diagnostic, preference-based product personalisation. Scores are product-match scores, never clinical scores.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "$defs": {
     "tag": {
       "type": "string",
@@ -42,7 +42,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^Q-[A-K][0-9]{2}$"
+          "pattern": "^Q-[A-L][0-9]{2}$"
         },
         "category": {
           "type": "string",
@@ -57,7 +57,8 @@
             "H",
             "I",
             "J",
-            "K"
+            "K",
+            "L"
           ]
         },
         "domain": {
@@ -405,6 +406,46 @@
           "items": {
             "type": "string"
           }
+        },
+        "style_preferences": {
+          "type": "object",
+          "description": "Pass-through from category L (wording, connection, language). Shapes wording and examples only; never changes product picks. Never inferred from gender.",
+          "properties": {
+            "wording": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "connection": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "language": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "content_modules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "new_parent",
+              "work_money",
+              "loss",
+              "retirement",
+              "body_health",
+              "moving"
+            ]
+          },
+          "description": "Optional life-event inserts the person chose (Q-L03). Sensitive: do not store without consent."
         },
         "disclaimer": {
           "type": "string"

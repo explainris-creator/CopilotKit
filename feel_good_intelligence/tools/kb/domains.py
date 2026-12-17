@@ -168,6 +168,15 @@ DOMAIN_TEXT = {
   "Growth calendars; weekly review pages; future-self letters; values-linked journals.",
   "Expressive writing effects are modest and variable. Best-possible-self effects are small and short-term.",
   "Avoid trauma-focused writing prompts; include a stop note. Future-self exercises may highlight painful gaps during acute distress."),
+"D19": D("How gender, sex, life circumstances and culture shape exposure to stress, the way distress is expressed and the routes people take to support, and how products stay inclusive without stereotyping (gender extension).",
+  "The gender sources show a largely universal core: the mechanisms of stress buffering, emotional awareness, self-compassion, values and rest do not differ by gender. What differs at group level is exposure (violence, care load, substance use, life events, reproductive events), expression (feelings words vs body or behaviour cues) and engagement preferences (practical vs reflective; talking vs doing together; anonymous). These are tendencies with large overlap. No source shows that gender-specific self-help improves outcomes, so the design response is universal products with optional, user-chosen styles and circumstance modules.",
+  "Social determinants and proportionate universalism (WHOSD14); gender role strain (APA18); help-seeking research (HEN70, BURNS25 abstract); WHO gender framework (WHOGEN); Indian epidemiology (NMHS16) and gender-disadvantage research (MS15, BHAT19 abstract); reproductive mental health (HOW25).",
+  "Feeling you must be the one who copes; noticing stress as irritability or aches before naming a feeling; carrying most of a household's care; a life change such as a new baby, retirement or a separation; preferring to work things out alone or alongside someone rather than talking face to face.",
+  "Naming body and behaviour cues; separating changeable from unchangeable pressures; noticing role expectations; choosing a connection route; values work through transitions.",
+  ["Which expectations do I carry about who I should be for others?", "What can I change here, and what is outside my control right now?", "What kind of support suits me: talking, doing something with someone, or reading on my own?"],
+  "Optional inserts and example packs; check-in cards with body and behaviour words; style variants of existing products.",
+  "Most evidence is Western; Indian evidence covers prevalence, treatment gaps and women's circumstances but not men's norms or gender-diverse people. Two sources (BURNS25, BHAT19) were read as abstracts only. All product implications are hypotheses.",
+  "Never infer needs from gender; never ask disclosure questions about violence; signpost domestic-violence, women's, alcohol and mental-health helplines (verify numbers) for everyone; perinatal and bereavement content requires clinical review."),
 }
 
 NEED_TEXT = {
